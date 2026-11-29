@@ -232,6 +232,8 @@ public final class PermisosApi {
         r.add(Regla.de("POST", "/api/notificaciones", A, GENERAL, "Enviar aviso manual"));
         r.add(Regla.de("POST", "/api/asistente-ia", TODOS, GENERAL, "Usar el asistente virtual"));
 
+        r.add(Regla.publica("GET", "/web/servicios", SITIO_WEB, "Ver los servicios activos con precio y duración"));
+        r.add(Regla.publica("GET", "/web/blog", SITIO_WEB, "Leer los artículos publicados del blog"));
         r.add(Regla.publica("GET", "/web/contacto", SITIO_WEB, "Ver el formulario de contacto"));
         r.add(Regla.publica("POST", "/web/contacto", SITIO_WEB, "Enviar el formulario de contacto (máximo 5 por hora por conexión)"));
         r.add(Regla.publica("GET", "/web/verificar", SITIO_WEB, "Buscar un comprobante por su código"));

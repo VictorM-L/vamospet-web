@@ -33,7 +33,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @ActiveProfiles("test")
 class PaginasWebIT {
 
-    static final List<String> PAGINAS = List.of("/web/contacto", "/web/verificar", "/web/verificar/codigo-que-no-existe");
+    static final List<String> PAGINAS = List.of("/web/servicios", "/web/blog", "/web/contacto", "/web/verificar", "/web/verificar/codigo-que-no-existe");
 
     private static final Pattern SCRIPT = Pattern.compile("<script", Pattern.CASE_INSENSITIVE);
     private static final Pattern ESTILO_EN_LINEA = Pattern.compile("\\sstyle\\s*=|<style|th:style", Pattern.CASE_INSENSITIVE);
@@ -57,7 +57,7 @@ class PaginasWebIT {
     @DisplayName("Las plantillas de /web no tienen scripts, estilos ni eventos en línea, ni recursos de CDN")
     void plantillasLimpias() throws Exception {
         Resource[] plantillas = new PathMatchingResourcePatternResolver().getResources("classpath:/templates/web/*.html");
-        assertTrue(plantillas.length >= 3, "No se encontraron las plantillas de /web");
+        assertTrue(plantillas.length >= 5, "No se encontraron las plantillas de /web");
         List<String> encontrados = new ArrayList<>();
         for (Resource r : plantillas) {
             encontrados.addAll(problemas(r.getFilename(), r.getContentAsString(StandardCharsets.UTF_8)));
@@ -117,7 +117,7 @@ class PaginasWebIT {
     @DisplayName("Todas las rutas /web están en PermisosApi como públicas, en su propia área")
     void reglasPublicas() {
         List<Regla> web = PermisosApi.reglas().stream().filter(r -> r.getPatron().startsWith("/web/")).toList();
-        assertTrue(web.size() >= 4, "Faltan reglas para /web");
+        assertTrue(web.size() >= 6, "Faltan reglas para /web");
         for (Regla r : web) {
             assertTrue(r.isPublica(), r.getMetodo() + " " + r.getPatron());
             assertEquals(PermisosApi.SITIO_WEB, r.getArea(), r.getPatron());
@@ -133,7 +133,7 @@ class PaginasWebIT {
     @DisplayName("El sitio actual enlaza las páginas /web desde su pie")
     void enlaceDesdeElSitio() throws Exception {
         String inicio = mvc.perform(get("/index.html")).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
-        for (String pagina : List.of("/web/contacto", "/web/verificar")) {
+        for (String pagina : List.of("/web/servicios", "/web/blog", "/web/contacto", "/web/verificar")) {
             assertTrue(inicio.contains("href=\"" + pagina + "\""), "Falta el enlace a " + pagina);
         }
     }

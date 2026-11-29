@@ -16,6 +16,8 @@
         <span>Vamos Pet <small>Clínica Veterinaria</small></span>
     </a>
     <nav class="web-menu" aria-label="Páginas públicas">
+        <a th:href="@{/web/servicios}" th:classappend="${activa == 'servicios'} ? 'activo'" th:attr="aria-current=${activa == 'servicios'} ? 'page'">Servicios</a>
+        <a th:href="@{/web/blog}" th:classappend="${activa == 'blog'} ? 'activo'" th:attr="aria-current=${activa == 'blog'} ? 'page'">Blog</a>
         <a th:href="@{/web/contacto}" th:classappend="${activa == 'contacto'} ? 'activo'" th:attr="aria-current=${activa == 'contacto'} ? 'page'">Contacto</a>
         <a th:href="@{/web/verificar}" th:classappend="${activa == 'verificar'} ? 'activo'" th:attr="aria-current=${activa == 'verificar'} ? 'page'">Verificar comprobante</a>
         <a th:href="@{/index.html}">Volver al sitio</a>

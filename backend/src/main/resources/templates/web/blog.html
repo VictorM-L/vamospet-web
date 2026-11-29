@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{web/fragmentos :: cabeza('Blog')}"></head>
+<body>
+<header th:replace="~{web/fragmentos :: encabezado('blog')}"></header>
+
+<main class="web-contenido">
+    <h1>Blog Vamos Pet</h1>
+    <p class="web-intro">Consejos de nuestro equipo para el cuidado y la salud de tu mascota.</p>
+
+    <div class="web-vacio" th:if="${#lists.isEmpty(articulos)}">
+        Aún no hay artículos publicados. Vuelve pronto.
+    </div>
+
+    <div class="web-articulos" th:unless="${#lists.isEmpty(articulos)}">
+        <article class="web-articulo" th:each="articulo : ${articulos}">
+            <p class="web-categoria" th:unless="${#strings.isEmpty(articulo.categoria)}" th:text="${articulo.categoria}"></p>
+            <h2 th:text="${articulo.titulo}"></h2>
+            <p class="web-meta">
+                <span th:unless="${#strings.isEmpty(articulo.autor)}" th:text="${articulo.autor}"></span>
+                <time th:if="${articulo.fecha_publicacion != null}"
+                      th:datetime="${#temporals.format(articulo.fecha_publicacion, 'yyyy-MM-dd')}"
+                      th:text="${#temporals.format(articulo.fecha_publicacion, 'dd/MM/yyyy')}"></time>
+            </p>
+            <p class="web-articulo-texto" th:text="${articulo.contenido}"></p>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{web/fragmentos :: pie}"></footer>
+</body>
+</html>

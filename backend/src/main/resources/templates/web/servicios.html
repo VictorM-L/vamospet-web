@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{web/fragmentos :: cabeza('Servicios')}"></head>
+<body>
+<header th:replace="~{web/fragmentos :: encabezado('servicios')}"></header>
+
+<main class="web-contenido">
+    <h1>Servicios y precios</h1>
+    <p class="web-intro">Estos son los servicios que atendemos hoy, con su precio base y el tiempo aproximado de atención.</p>
+
+    <div class="web-vacio" th:if="${#lists.isEmpty(servicios)}">
+        Todavía no hay servicios publicados. Escríbenos desde <a th:href="@{/web/contacto}">contacto</a> y te orientamos.
+    </div>
+
+    <div class="web-tabla-contenedor" th:unless="${#lists.isEmpty(servicios)}">
+        <table class="web-tabla">
+            <caption>Servicios activos de la clínica</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Servicio</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Duración</th>
+                    <th scope="col" class="web-numero">Precio base</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="servicio : ${servicios}">
+                    <td>
+                        <strong th:text="${servicio.nombre}"></strong>
+                        <p class="web-descripcion" th:unless="${#strings.isEmpty(servicio.descripcion)}" th:text="${servicio.descripcion}"></p>
+                        <span class="web-etiqueta" th:if="${servicio.requiere_pago_previo}">Pago previo</span>
+                    </td>
+                    <td th:text="${servicio.tipo}"></td>
+                    <td th:if="${servicio.duracion_min != null}" th:text="|${servicio.duracion_min} min|"></td>
+                    <td th:unless="${servicio.duracion_min != null}">No indicada</td>
+                    <td class="web-numero" th:if="${servicio.precio_base != null}" th:text="|S/ ${#numbers.formatDecimal(servicio.precio_base, 1, 'COMMA', 2, 'POINT')}|"></td>
+                    <td class="web-numero" th:unless="${servicio.precio_base != null}">Consultar</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{web/fragmentos :: pie}"></footer>
+</body>
+</html>
