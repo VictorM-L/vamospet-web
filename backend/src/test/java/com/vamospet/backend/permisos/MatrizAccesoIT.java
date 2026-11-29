@@ -130,7 +130,7 @@ class MatrizAccesoIT {
         List<String> sinRegla = new ArrayList<>();
         for (Map.Entry<RequestMappingInfo, HandlerMethod> e : mapeo.getHandlerMethods().entrySet()) {
             for (String patron : e.getKey().getPatternValues()) {
-                if (!patron.startsWith("/api/")) continue;
+                if (!patron.startsWith("/api/") && !patron.startsWith("/web/")) continue;
                 for (RequestMethod metodo : e.getKey().getMethodsCondition().getMethods()) {
                     existentes.add(metodo.name() + " " + patron);
                     PermisosApi.Coincidencia c = PermisosApi.buscar(metodo.name(), rutaEjemplo(patron));

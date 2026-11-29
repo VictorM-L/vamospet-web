@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{web/fragmentos :: cabeza('Verificar comprobante')}"></head>
+<body>
+<header th:replace="~{web/fragmentos :: encabezado('verificar')}"></header>
+
+<main class="web-contenido">
+    <h1>Verificar comprobante</h1>
+    <p class="web-intro">Escribe el código impreso debajo del QR de tu boleta o factura para comprobar que la emitió Vamos Pet.</p>
+
+    <form class="web-formulario web-formulario-linea" th:action="@{/web/verificar}" method="get">
+        <div class="web-campo">
+            <label for="codigo">Código de verificación</label>
+            <input type="text" id="codigo" name="codigo" th:value="${codigo}" maxlength="64" autocomplete="off">
+        </div>
+        <button type="submit" class="web-boton">Verificar</button>
+    </form>
+
+    <section th:if="${consultado}" class="web-resultado" aria-live="polite">
+        <div th:if="${autentico}" class="web-tarjeta web-tarjeta-valida">
+            <h2><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Comprobante auténtico</h2>
+            <dl class="web-datos">
+                <dt>Emisor</dt><dd th:text="${comprobante.emisor}"></dd>
+                <dt>Tipo</dt><dd th:text="${comprobante.tipo}"></dd>
+                <dt>Número</dt><dd th:text="${comprobante.numero}"></dd>
+                <dt>Monto</dt>
+                <dd th:if="${comprobante.monto != null}" th:text="|S/ ${#numbers.formatDecimal(comprobante.monto, 1, 'COMMA', 2, 'POINT')}|"></dd>
+                <dd th:unless="${comprobante.monto != null}">No registrado</dd>
+                <dt>Fecha de pago</dt>
+                <dd th:if="${comprobante.fecha != null}" th:text="${#temporals.format(comprobante.fecha, 'dd/MM/yyyy HH:mm')}"></dd>
+                <dd th:unless="${comprobante.fecha != null}">No registrada</dd>
+            </dl>
+        </div>
+        <div th:unless="${autentico}" class="web-tarjeta web-tarjeta-invalida">
+            <h2><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> No encontramos este comprobante</h2>
+            <p>El código <strong th:text="${codigo}"></strong> no corresponde a ningún comprobante emitido por Vamos Pet. Revisa que lo hayas escrito completo o escríbenos desde <a th:href="@{/web/contacto}">contacto</a>.</p>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{web/fragmentos :: pie}"></footer>
+</body>
+</html>
