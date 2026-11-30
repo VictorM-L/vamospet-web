@@ -17,7 +17,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(interceptorPermisos).addPathPatterns("/api/**");
+        registry.addInterceptor(interceptorPermisos).addPathPatterns("/api/**", SecurityConfig.RUTAS_PAGINAS_WEB);
     }
 
     @Override

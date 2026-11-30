@@ -6,6 +6,7 @@ import com.vamospet.backend.seguridad.FiltroJwt;
 import com.vamospet.backend.seguridad.JwtService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -17,6 +18,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -34,9 +37,43 @@ public class SecurityConfig {
             + "frame-ancestors 'self'; "
             + "base-uri 'self';";
 
+    public static final String POLITICA_PAGINAS_WEB = "default-src 'self'; "
+            + "script-src 'self'; "
+            + "style-src 'self'; "
+            + "font-src 'self'; "
+            + "img-src 'self' data:; "
+            + "connect-src 'self'; "
+            + "object-src 'none'; "
+            + "form-action 'self'; "
+            + "frame-ancestors 'self'; "
+            + "base-uri 'self';";
+
+    public static final String RUTAS_PAGINAS_WEB = "/web/**";
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    @Order(1)
+    public SecurityFilterChain paginasWeb(HttpSecurity http) throws Exception {
+        CsrfTokenRequestAttributeHandler tokenEnPagina = new CsrfTokenRequestAttributeHandler();
+        tokenEnPagina.setCsrfRequestAttributeName(null);
+        http
+            .securityMatcher(RUTAS_PAGINAS_WEB)
+            .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+            .csrf(csrf -> csrf.csrfTokenRepository(new CookieCsrfTokenRepository()).csrfTokenRequestHandler(tokenEnPagina))
+            .httpBasic(basico -> basico.disable())
+            .formLogin(formulario -> formulario.disable())
+            .logout(salida -> salida.disable())
+            .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .headers(headers -> headers
+                .contentSecurityPolicy(csp -> csp.policyDirectives(POLITICA_PAGINAS_WEB))
+                .frameOptions(frame -> frame.sameOrigin())
+            );
+
+        return http.build();
     }
 
     @Bean

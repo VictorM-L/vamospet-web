@@ -1,5 +1,6 @@
 package com.vamospet.backend.controlador;
 
+import com.vamospet.backend.dto.ComprobanteVerificado;
 import com.vamospet.backend.modelo.Comprobante;
 import com.vamospet.backend.modelo.Pago;
 import com.vamospet.backend.modelo.Usuario;
@@ -7,6 +8,7 @@ import com.vamospet.backend.repositorio.ComprobanteRepository;
 import com.vamospet.backend.repositorio.PagoRepository;
 import com.vamospet.backend.repositorio.UsuarioRepository;
 import com.vamospet.backend.servicio.ComprobantePdfService;
+import com.vamospet.backend.servicio.VerificacionComprobanteService;
 import com.vamospet.backend.permisos.Rol;
 import com.vamospet.backend.permisos.UsuarioActual;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +33,7 @@ public class ComprobanteController {
     @Autowired private PagoRepository pagoRepositorio;
     @Autowired private UsuarioRepository usuarioRepositorio;
     @Autowired private ComprobantePdfService pdfService;
+    @Autowired private VerificacionComprobanteService verificacion;
 
     @GetMapping
     public List<Comprobante> listar() {
@@ -87,17 +90,15 @@ public class ComprobanteController {
 
     @GetMapping("/verificar/{codigo}")
     public ResponseEntity<?> verificar(@PathVariable String codigo) {
-        Comprobante c = repositorio.findAll().stream()
-                .filter(x -> codigo.equals(x.getCodigo_verificacion())).findFirst().orElse(null);
-        if (c == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("valido", false));
-        Pago pago = c.getPago_id() == null ? null : pagoRepositorio.findById(c.getPago_id()).orElse(null);
+        ComprobanteVerificado v = verificacion.verificar(codigo).orElse(null);
+        if (v == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("valido", false));
         Map<String, Object> r = new LinkedHashMap<>();
         r.put("valido", true);
-        r.put("tipo", c.getTipo());
-        r.put("numero", c.getNumero());
-        r.put("monto", pago != null ? pago.getMonto() : null);
-        r.put("fecha", pago != null && pago.getFecha() != null ? pago.getFecha().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) : null);
-        r.put("emisor", "Vamos Pet Clínica Veterinaria");
+        r.put("tipo", v.getTipo());
+        r.put("numero", v.getNumero());
+        r.put("monto", v.getMonto());
+        r.put("fecha", v.getFecha() != null ? v.getFecha().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) : null);
+        r.put("emisor", v.getEmisor());
         return ResponseEntity.ok(r);
     }
 

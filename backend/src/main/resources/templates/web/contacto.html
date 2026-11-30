@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{web/fragmentos :: cabeza('Contacto')}"></head>
+<body>
+<header th:replace="~{web/fragmentos :: encabezado('contacto')}"></header>
+
+<main class="web-contenido">
+    <h1>Escríbenos</h1>
+    <p class="web-intro">Déjanos tu consulta y te responderemos a tu correo. Si es una emergencia, llámanos directamente.</p>
+
+    <div class="web-aviso web-aviso-exito" role="status" th:if="${exito}" th:text="${exito}"></div>
+    <div class="web-aviso web-aviso-alerta" role="alert" th:if="${aviso}" th:text="${aviso}"></div>
+
+    <form class="web-formulario" th:action="@{/web/contacto}" th:object="${contacto}" method="post" novalidate>
+        <div class="web-aviso web-aviso-error" role="alert" th:if="${#fields.hasAnyErrors()}">Revisa los campos marcados.</div>
+        <div class="web-campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" th:field="*{nombre}" maxlength="100" autocomplete="name" th:errorclass="con-error">
+            <p class="web-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+        </div>
+        <div class="web-campo">
+            <label for="correo">Correo</label>
+            <input type="email" th:field="*{correo}" maxlength="150" autocomplete="email" th:errorclass="con-error">
+            <p class="web-error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
+        </div>
+        <div class="web-campo">
+            <label for="telefono">Teléfono <span class="web-opcional">(opcional)</span></label>
+            <input type="tel" th:field="*{telefono}" maxlength="9" inputmode="numeric" autocomplete="tel" th:errorclass="con-error">
+            <p class="web-error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></p>
+        </div>
+        <div class="web-campo">
+            <label for="asunto">Motivo</label>
+            <select th:field="*{asunto}" th:errorclass="con-error">
+                <option value="">Elige un motivo</option>
+                <option th:each="opcion : ${asuntos}" th:value="${opcion}" th:text="${opcion}"></option>
+            </select>
+            <p class="web-error" th:if="${#fields.hasErrors('asunto')}" th:errors="*{asunto}"></p>
+        </div>
+        <div class="web-campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea th:field="*{mensaje}" rows="6" maxlength="2000" th:errorclass="con-error"></textarea>
+            <p class="web-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
+        </div>
+        <div class="web-trampa" aria-hidden="true">
+            <label for="sitioWeb">Deja este campo vacío</label>
+            <input type="text" th:field="*{sitioWeb}" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="web-boton">Enviar mensaje</button>
+    </form>
+</main>
+
+<footer th:replace="~{web/fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -21,6 +21,7 @@ public final class PermisosApi {
     public static final String ESTANCIAS = "Hospedaje, internamiento y viajes";
     public static final String CATALOGO = "Servicios, horarios y catálogo";
     public static final String GENERAL = "General";
+    public static final String SITIO_WEB = "Páginas web públicas";
 
     private static final Set<Rol> A = EnumSet.of(Rol.ADMIN);
     private static final Set<Rol> C = EnumSet.of(Rol.CLIENTE);
@@ -230,6 +231,13 @@ public final class PermisosApi {
         r.add(Regla.de("PATCH", "/api/notificaciones/{id}/leer", TODOS, GENERAL, "Marcar una notificación como leída (solo propias)"));
         r.add(Regla.de("POST", "/api/notificaciones", A, GENERAL, "Enviar aviso manual"));
         r.add(Regla.de("POST", "/api/asistente-ia", TODOS, GENERAL, "Usar el asistente virtual"));
+
+        r.add(Regla.publica("GET", "/web/servicios", SITIO_WEB, "Ver los servicios activos con precio y duración"));
+        r.add(Regla.publica("GET", "/web/blog", SITIO_WEB, "Leer los artículos publicados del blog"));
+        r.add(Regla.publica("GET", "/web/contacto", SITIO_WEB, "Ver el formulario de contacto"));
+        r.add(Regla.publica("POST", "/web/contacto", SITIO_WEB, "Enviar el formulario de contacto (máximo 5 por hora por conexión)"));
+        r.add(Regla.publica("GET", "/web/verificar", SITIO_WEB, "Buscar un comprobante por su código"));
+        r.add(Regla.publica("GET", "/web/verificar/{codigo}", SITIO_WEB, "Ver si un comprobante es auténtico"));
 
         REGLAS = Collections.unmodifiableList(r);
     }

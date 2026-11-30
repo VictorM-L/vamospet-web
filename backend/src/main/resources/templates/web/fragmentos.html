@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabeza(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|${titulo} - Vamos Pet|">Vamos Pet</title>
+    <link rel="stylesheet" th:href="@{/vendor/fontawesome/css/all.min.css}">
+    <link rel="stylesheet" th:href="@{/css/fuentes.css}">
+    <link rel="stylesheet" th:href="@{/css/web.css}">
+</head>
+<body>
+
+<header class="web-encabezado" th:fragment="encabezado(activa)">
+    <a class="web-logo" th:href="@{/index.html}">
+        <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        <span>Vamos Pet <small>Clínica Veterinaria</small></span>
+    </a>
+    <nav class="web-menu" aria-label="Páginas públicas">
+        <a th:href="@{/web/servicios}" th:classappend="${activa == 'servicios'} ? 'activo'" th:attr="aria-current=${activa == 'servicios'} ? 'page'">Servicios</a>
+        <a th:href="@{/web/blog}" th:classappend="${activa == 'blog'} ? 'activo'" th:attr="aria-current=${activa == 'blog'} ? 'page'">Blog</a>
+        <a th:href="@{/web/contacto}" th:classappend="${activa == 'contacto'} ? 'activo'" th:attr="aria-current=${activa == 'contacto'} ? 'page'">Contacto</a>
+        <a th:href="@{/web/verificar}" th:classappend="${activa == 'verificar'} ? 'activo'" th:attr="aria-current=${activa == 'verificar'} ? 'page'">Verificar comprobante</a>
+        <a th:href="@{/index.html}">Volver al sitio</a>
+    </nav>
+</header>
+
+<footer class="web-pie" th:fragment="pie">
+    <div class="web-pie-columnas">
+        <div>
+            <p class="web-pie-marca"><i class="fa-solid fa-paw" aria-hidden="true"></i> Vamos Pet</p>
+            <p class="web-pie-texto">Atención veterinaria integral para tu engreído.</p>
+        </div>
+        <ul class="web-pie-datos">
+            <li th:unless="${#strings.isEmpty(clinica.direccion)}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span th:text="${clinica.direccion}"></span></li>
+            <li th:unless="${#strings.isEmpty(clinica.correo)}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a th:href="|mailto:${clinica.correo}|" th:text="${clinica.correo}"></a></li>
+            <li th:unless="${#strings.isEmpty(clinica.telefono)}"><i class="fa-solid fa-phone" aria-hidden="true"></i> <a th:href="|tel:${clinica.telefono}|" th:text="${clinica.telefono}"></a></li>
+            <li th:unless="${#strings.isEmpty(clinica.horario_atencion)}"><i class="fa-solid fa-clock" aria-hidden="true"></i> <span th:text="${clinica.horario_atencion}"></span></li>
+        </ul>
+    </div>
+    <p class="web-pie-derechos">&copy; 2026 Vamos Pet Clínica Veterinaria. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
