@@ -8,10 +8,15 @@
     <div class="row justify-content-center">
         <div class="col-12 col-lg-8">
             <h1 class="mb-2">Verificar comprobante</h1>
-            <p class="lead web-intro mb-4">Escribe el código impreso debajo del QR de tu boleta o factura para comprobar que la emitió Vamos Pet.</p>
+            <p class="lead web-intro mb-4">Escribe el código de verificación de tu boleta o factura para comprobar que la emitió Vamos Pet.</p>
 
             <form class="card card-body web-tarjeta p-4" th:action="@{/web/verificar}" method="get">
-                <label class="form-label" for="codigo">Código de verificación</label>
+                <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-2">
+                    <label class="form-label mb-0" for="codigo">Código de verificación</label>
+                    <a tabindex="0" role="button" class="btn btn-link btn-sm p-0" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-placement="top"
+                            data-bs-title="¿Dónde está el código?"
+                            data-bs-content="Va dentro del QR de tu comprobante en PDF. Escanéalo con la cámara del celular y la verificación se abre sola. Si copias el enlace del QR, el código es lo que va después de «verificar=».">¿Dónde está el código?</a>
+                </div>
                 <div class="input-group">
                     <input type="text" class="form-control" id="codigo" name="codigo" th:value="${codigo}" maxlength="64" autocomplete="off">
                     <button type="submit" class="btn btn-success">Verificar</button>
@@ -19,23 +24,31 @@
             </form>
 
             <section th:if="${consultado}" class="mt-4" aria-live="polite">
-                <div th:if="${autentico}" class="card web-tarjeta web-tarjeta-valida">
-                    <div class="card-body p-4">
-                        <div class="alert alert-success d-flex align-items-center gap-2" role="status">
-                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                            <strong>Comprobante auténtico</strong>
-                        </div>
-                        <dl class="row web-datos mb-0">
-                            <dt class="col-12 col-md-4">Emisor</dt><dd class="col-12 col-md-8" th:text="${comprobante.emisor}"></dd>
-                            <dt class="col-12 col-md-4">Tipo</dt><dd class="col-12 col-md-8"><span class="badge text-bg-success" th:text="${comprobante.tipo}"></span></dd>
-                            <dt class="col-12 col-md-4">Número</dt><dd class="col-12 col-md-8" th:text="${comprobante.numero}"></dd>
-                            <dt class="col-12 col-md-4">Monto</dt>
-                            <dd class="col-12 col-md-8" th:if="${comprobante.monto != null}" th:text="|S/ ${#numbers.formatDecimal(comprobante.monto, 1, 'COMMA', 2, 'POINT')}|"></dd>
-                            <dd class="col-12 col-md-8" th:unless="${comprobante.monto != null}">No registrado</dd>
-                            <dt class="col-12 col-md-4">Fecha de pago</dt>
-                            <dd class="col-12 col-md-8" th:if="${comprobante.fecha != null}" th:text="${#temporals.format(comprobante.fecha, 'dd/MM/yyyy HH:mm')}"></dd>
-                            <dd class="col-12 col-md-8" th:unless="${comprobante.fecha != null}">No registrada</dd>
-                        </dl>
+                <div th:if="${autentico}" class="card border-success web-tarjeta">
+                    <div class="card-header text-bg-success d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <h2 class="h5 mb-0">Comprobante auténtico</h2>
+                        <span class="badge rounded-pill bg-light text-success-emphasis ms-auto">Verificado</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-striped mb-0 web-tabla-datos">
+                            <caption class="visually-hidden">Datos del comprobante verificado</caption>
+                            <tbody>
+                                <tr><th scope="row">Emisor</th><td th:text="${comprobante.emisor}"></td></tr>
+                                <tr><th scope="row">Tipo</th><td><span class="badge text-bg-success" th:text="${comprobante.tipo}"></span></td></tr>
+                                <tr><th scope="row">Número</th><td th:text="${comprobante.numero}"></td></tr>
+                                <tr>
+                                    <th scope="row">Monto</th>
+                                    <td th:if="${comprobante.monto != null}" th:text="|S/ ${#numbers.formatDecimal(comprobante.monto, 1, 'COMMA', 2, 'POINT')}|"></td>
+                                    <td th:unless="${comprobante.monto != null}">No registrado</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Fecha de pago</th>
+                                    <td th:if="${comprobante.fecha != null}" th:text="${#temporals.format(comprobante.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td th:unless="${comprobante.fecha != null}">No registrada</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
                 <div th:unless="${autentico}" class="alert alert-danger" role="alert">

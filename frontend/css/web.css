@@ -218,3 +218,38 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5 {
     color: #6B7280;
     font-size: 13px;
 }
+
+.web-carrusel {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.web-carrusel-img {
+    height: 380px;
+    object-fit: cover;
+}
+
+.web-tarjeta-tipo {
+    border-top: 4px solid var(--web-verde);
+}
+
+.web-tabla-datos th {
+    width: 38%;
+    color: var(--web-gris);
+    font-weight: 600;
+}
+
+.tooltip {
+    --bs-tooltip-bg: #0f6c42;
+}
+
+.popover {
+    --bs-popover-header-bg: #EAF4EE;
+    --bs-popover-header-color: #0f6c42;
+}
+
+@media (max-width: 576px) {
+    .web-carrusel-img {
+        height: 220px;
+    }
+}
