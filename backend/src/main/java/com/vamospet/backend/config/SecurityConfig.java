@@ -66,10 +66,12 @@ public class SecurityConfig {
     public SecurityFilterChain paginasWeb(HttpSecurity http) throws Exception {
         CsrfTokenRequestAttributeHandler tokenEnPagina = new CsrfTokenRequestAttributeHandler();
         tokenEnPagina.setCsrfRequestAttributeName(null);
+        CookieCsrfTokenRepository cookieCsrf = new CookieCsrfTokenRepository();
+        cookieCsrf.setCookieCustomizer(cookie -> cookie.sameSite("Lax"));
         http
             .securityMatcher(RUTAS_PAGINAS_WEB)
             .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
-            .csrf(csrf -> csrf.csrfTokenRepository(new CookieCsrfTokenRepository()).csrfTokenRequestHandler(tokenEnPagina))
+            .csrf(csrf -> csrf.csrfTokenRepository(cookieCsrf).csrfTokenRequestHandler(tokenEnPagina))
             .httpBasic(basico -> basico.disable())
             .formLogin(formulario -> formulario.disable())
             .logout(salida -> salida.disable())

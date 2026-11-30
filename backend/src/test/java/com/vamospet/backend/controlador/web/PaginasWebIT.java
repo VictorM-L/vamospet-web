@@ -113,6 +113,14 @@ class PaginasWebIT {
     }
 
     @Test
+    @DisplayName("La cookie XSRF-TOKEN de /web/contacto sale con SameSite=Lax")
+    void cookieCsrfSameSiteLax() throws Exception {
+        MockHttpServletResponse r = mvc.perform(get("/web/contacto")).andReturn().getResponse();
+        jakarta.servlet.http.Cookie cookie = r.getCookie("XSRF-TOKEN");
+        assertEquals("Lax", cookie.getAttribute("SameSite"));
+    }
+
+    @Test
     @DisplayName("Las páginas /web no crean sesión en el servidor")
     void sinSesion() throws Exception {
         for (String pagina : PAGINAS) {
