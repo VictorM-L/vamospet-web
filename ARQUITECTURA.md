@@ -131,7 +131,7 @@ Los nombres de tabla van en singular, como el resto del esquema (`orden_examen`,
 
 - Unitarias: `AgendaServiceTest`, `InventarioServiceTest` (con lotes), `ReporteExcelServiceTest`, `ArchivoClinicoValidadorTest`, `ExamenServiceTest`, `AtencionMedicaServiceTest`, `EmergenciaServiceTest` (`.\mvnw.cmd test`), sin necesidad de PostgreSQL.
 - Integración: las clases `*IT` (por ejemplo `ReporteFormalControllerIT`, `VentaRecetaIT`, `MatrizAccesoIT`, `RolesSpringSecurityIT`, `PaginasWebIT`) con base H2 en memoria (perfil `test`). El `pom.xml` las incluye en surefire, así que `.\mvnw.cmd test` corre unitarias e integración juntas.
-- Resultado actual: 407 pruebas, 0 fallos. Postman: 63/63. Detalle en `docs/PLAN_DE_PRUEBAS.md`.
+- Resultado actual: 413 pruebas, 0 fallos. Postman: 63/63. Detalle en `docs/PLAN_DE_PRUEBAS.md`.
 
 ## 9. Limitaciones conocidas
 

@@ -27,7 +27,7 @@ Se prueba la plataforma completa (API, web y base de datos) tal como queda al ci
 
 ## 4. Criterios
 
-- **Entrada:** `.\mvnw.cmd test` en verde (407 pruebas, 0 fallos) y la colección de Postman sin fallos (63/63).
+- **Entrada:** `.\mvnw.cmd test` en verde (413 pruebas, 0 fallos) y la colección de Postman sin fallos (63/63).
 - **Aprobado:** el resultado obtenido coincide con el esperado. Se anota la fecha y quién lo probó.
 - **Fallido:** se abre un Issue con la plantilla "Error encontrado", con su ID de caso y captura.
 - **Salida:** todos los casos de prioridad alta aprobados y ningún error abierto que impida usar un flujo principal.
@@ -36,7 +36,7 @@ Estados posibles en la columna Estado: `Pendiente`, `Aprobado`, `Fallido (#issue
 
 ## 5. Matriz de casos
 
-La matriz tiene 82 casos: 71 de las etapas 1 a 9 y 11 del proyecto final de Marcos de Desarrollo Web (MW-01 a MW-11).
+La matriz tiene 88 casos: 71 de las etapas 1 a 9 y 17 del proyecto final de Marcos de Desarrollo Web (MW-01 a MW-17).
 
 ### Etapa 1 — Registro, inicio de sesión, recuperación y sesión
 
@@ -142,7 +142,7 @@ La matriz tiene 82 casos: 71 de las etapas 1 a 9 y 11 del proyecto final de Marc
 
 | ID | Módulo | Rol | Precondición | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|---|---|
-| E9-01 | Pruebas | Equipo | JDK 25 | `.\mvnw.cmd test` | 407 pruebas, 0 fallos | Aprobado |
+| E9-01 | Pruebas | Equipo | JDK 25 | `.\mvnw.cmd test` | 413 pruebas, 0 fallos | Aprobado |
 | E9-02 | Postman | Equipo | Backend encendido | Correr la colección completa | 63/63 pruebas pasan | Aprobado |
 | E9-03 | Seguridad | Equipo | Postman | Inyección SQL en el login (carpeta 6) | 401, sin token | Aprobado |
 | E9-04 | Seguridad | Auxiliar | Mensaje con `<script>` en contacto | Abrir la bandeja | Se ve el texto, no se ejecuta | Pendiente |
@@ -160,19 +160,25 @@ La matriz tiene 82 casos: 71 de las etapas 1 a 9 y 11 del proyecto final de Marc
 |---|---|---|---|---|---|---|
 | MW-01 | Contacto web | Visitante | Ninguna | Abrir `/web/contacto` y pulsar "Enviar mensaje" con todo vacío | Cada campo obligatorio se marca en rojo con su mensaje (`is-invalid`, `invalid-feedback`) y el aviso rojo arriba; no se guarda nada | Pendiente |
 | MW-02 | Contacto web | Visitante | 5 mensajes desde el mismo equipo en la última hora | Enviar un sexto mensaje válido | Aviso "Recibimos varios mensajes desde tu conexión…" (429); no se guarda | Pendiente |
-| MW-03 | Verificación | Visitante | Código real de un comprobante | Abrir `/web/verificar`, pegar el código y verificar; luego cambiar una letra | "Comprobante auténtico" con tipo, número, monto y fecha; con el código alterado, "No encontramos este comprobante" (404) | Pendiente |
+| MW-03 | Verificación | Visitante | Código real de un comprobante | Abrir `/web/verificar`, pegar el código y verificar; luego cambiar una letra | Tarjeta verde "Comprobante auténtico" con la insignia "Verificado" y una tabla con emisor, tipo, número, monto y fecha; con el código alterado, alerta roja "No encontramos este comprobante" (404) | Pendiente |
 | MW-04 | Servicios web | Visitante | Servicios activos e inactivos | Abrir `/web/servicios` | Solo los activos, con precio y duración; insignia "Pago previo" donde corresponde; preguntas frecuentes en acordeón con los datos de la configuración | Pendiente |
 | MW-05 | Blog web | Visitante | Ningún artículo activo | Abrir `/web/blog` | Aviso "Aún no hay artículos publicados."; con artículos, tarjetas del más reciente al más antiguo | Pendiente |
 | MW-06 | Bootstrap | Visitante | Ninguna | Ver las 4 páginas `/web/**` en PC y en celular (F12 → modo celular) | En celular el menú se vuelve ☰ y abre y cierra; la tabla de servicios se desplaza de lado; paleta verde #158A55 y fuentes Poppins y Fraunces | Pendiente |
-| MW-07 | CSP | Visitante | Ninguna | F12 → Red y Consola en las 4 páginas `/web/**` | `Content-Security-Policy` sin `'unsafe-inline'`; Bootstrap se carga desde `localhost`; ningún error de CSP | Pendiente |
+| MW-07 | CSP | Visitante | Ninguna | F12 → Red y Consola en las 4 páginas `/web/**` | `Content-Security-Policy` sin `'unsafe-inline'`; Bootstrap y `/js/web.js` se cargan desde `localhost`; ningún error de CSP al usar tooltip, popover, modal, acordeón y carrusel | Pendiente |
 | MW-08 | Cookie CSRF | Visitante | Ninguna | Abrir `/web/contacto` → F12 → Aplicación → Cookies | `XSRF-TOKEN` con `HttpOnly` y `SameSite=Lax`; no hay `JSESSIONID` | Pendiente |
 | MW-09 | Roles | Cliente | `tokenCliente` en Postman | `GET /api/roles` | 403 "Tu rol no tiene permiso para esta operación." | Pendiente |
 | MW-10 | Roles | Auxiliar / Veterinario | `tokenAux` y `tokenVet` en Postman | `POST /api/veterinario/cirugias/agendar` con `tokenAux`; `GET /api/auxiliar/emergencia/pendientes` con `tokenVet` | El primero responde 403; el segundo, 200 | Pendiente |
 | MW-11 | OWASP ZAP | Equipo | ZAP 2.17.0, backend en `dev` | Escaneo sin sesión y con token de Admin (`docs/SEGURIDAD.md`, sección 6) | Sin sesión: 0 altas, 2 medias (CSP con `'unsafe-inline'` en la SPA), 0 bajas, 2 informativas; con token: 0 altas; `/web/**` sin alertas | Aprobado |
+| MW-12 | Contacto web | Visitante | Ninguna | En `/web/contacto`, pulsar "¿Cómo usamos tus datos?"; cerrar con "Entendido", con la X y con Esc | Se abre el modal con qué se guarda, para qué, quién lo ve y cuánto tiempo; se cierra de las tres formas y el foco vuelve a la página | Pendiente |
+| MW-13 | Contacto web | Visitante | Ninguna | Abrir una pregunta del acordeón de `/web/contacto` y luego otra | Se abre una sola a la vez; el límite dice "Hasta 3 por hora con el mismo correo y hasta 5 por hora desde la misma conexión" | Pendiente |
+| MW-14 | Contacto web | Visitante | Ninguna | Pasar el mouse o entrar con Tab al campo Celular (en celular, tocarlo) | Aparece el tooltip "9 dígitos que empiezan con 9, sin espacios ni +51" y debajo se ve el mismo formato como ayuda | Pendiente |
+| MW-15 | Verificación | Visitante | Ninguna | En `/web/verificar`, pulsar "¿Dónde está el código?" y luego hacer clic fuera | Aparece el popover que explica que el código va dentro del QR del PDF (lo que sigue a «verificar=»); se cierra al hacer clic fuera | Pendiente |
+| MW-16 | Blog web | Visitante | Ninguna | Abrir `/web/blog`; usar las flechas y los indicadores del carrusel | Pasan las 5 fotos de `img/fotos`, cada una con su texto alternativo; avanza solo y en celular la foto se adapta al ancho | Pendiente |
+| MW-17 | Servicios web | Visitante | Servicios activos de al menos dos tipos | Abrir `/web/servicios` | Una tarjeta por tipo con la cantidad de servicios y el precio "Desde S/ …" (el más bajo), en 3 columnas en PC y 1 en celular; debajo sigue la tabla | Pendiente |
 
 ## 6. Pruebas automáticas existentes
 
-Resultado de `.\mvnw.cmd test`: **407 pruebas, 0 fallos**. Postman: **63/63** (37 peticiones en 7 carpetas).
+Resultado de `.\mvnw.cmd test`: **413 pruebas, 0 fallos**. Postman: **63/63** (37 peticiones en 7 carpetas).
 
 | Área | Clases |
 |---|---|

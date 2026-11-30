@@ -1,6 +1,6 @@
 # Pruebas de seguridad
 
-Resumen de cómo se protegen la API y las páginas `/web/**`, y cómo se comprueba. Las pruebas automáticas están en `backend/src/test` y corren con `.\mvnw.cmd test`: 407 pruebas, 0 fallos. La colección de Postman pasa 63/63.
+Resumen de cómo se protegen la API y las páginas `/web/**`, y cómo se comprueba. Las pruebas automáticas están en `backend/src/test` y corren con `.\mvnw.cmd test`: 413 pruebas, 0 fallos. La colección de Postman pasa 63/63.
 
 ## 1. Inyección SQL
 
@@ -34,7 +34,7 @@ La colección de Postman repite el caso del login (carpeta `6. Seguridad`).
 - `smoke10.js` (jsdom): la bandeja de mensajes muestra ese texto sin crear etiquetas ni ejecutar el script.
 - `WebContactoIT.escapaTexto` y `WebVerificarIT.codigoEscapado`: en las páginas `/web/**` el HTML enviado se muestra escapado.
 
-**Límite conocido.** En la SPA (`index.html` y `frontend/vistas/`) la política permite `'unsafe-inline'` en scripts y estilos, porque las vistas usan `<script>` dentro del HTML y atributos `onclick` y `style`. Retirarlo exigiría mover todo el JavaScript de las vistas a archivos `.js`; queda como mejora. Las páginas Thymeleaf de `/web/**` ya tienen una política estricta propia (`POLITICA_PAGINAS_WEB`: `script-src 'self'; style-src 'self'`, sin `'unsafe-inline'`): no llevan scripts, estilos ni eventos en línea, y Bootstrap 5.3.9 se carga desde `frontend/vendor/bootstrap/`, sin CDN. `PaginasWebIT` lo comprueba en cada plantilla y en cada página.
+**Límite conocido.** En la SPA (`index.html` y `frontend/vistas/`) la política permite `'unsafe-inline'` en scripts y estilos, porque las vistas usan `<script>` dentro del HTML y atributos `onclick` y `style`. Retirarlo exigiría mover todo el JavaScript de las vistas a archivos `.js`; queda como mejora. Las páginas Thymeleaf de `/web/**` ya tienen una política estricta propia (`POLITICA_PAGINAS_WEB`: `script-src 'self'; style-src 'self'`, sin `'unsafe-inline'`): no llevan scripts, estilos, eventos ni enlaces `javascript:` en línea. Bootstrap 5.3.9 se carga desde `frontend/vendor/bootstrap/`, sin CDN, y la única inicialización propia (tooltips y popovers) está en el archivo externo `/js/web.js`; el modal, el acordeón y el carrusel funcionan con atributos `data-bs-*`. Los tooltips y popovers solo llevan texto (sin `data-bs-html`). `PaginasWebIT` lo comprueba en cada plantilla y en cada página.
 
 ## 3. CSRF
 

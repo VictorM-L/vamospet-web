@@ -2,6 +2,18 @@
 
 Una entrada por entrega (MK). Cada una dice qué cambió, qué scripts SQL trae y qué pruebas agrega.
 
+## MK40 — Documentación con 413 pruebas
+- README, ARQUITECTURA, SUSTENTACION, SEGURIDAD y PLAN_DE_PRUEBAS pasan a 413 pruebas, 0 fallos.
+- `docs/PLAN_DE_PRUEBAS.md`: casos MW-12 a MW-17 (modal de datos, acordeón y tooltip en contacto, popover en verificación, carrusel del blog y tarjetas de servicios); MW-03 y MW-07 actualizados. 88 casos en total.
+- `docs/SEGURIDAD.md`: `/js/web.js` como única inicialización propia en `/web/**` y tooltips y popovers solo con texto.
+
+## MK39 — Bootstrap en `/web/**`, fase 2
+- `/web/contacto`: modal «¿Cómo usamos tus datos?», acordeón de preguntas frecuentes (límites tomados de `ContactoService`) y tooltip con el formato del campo Celular.
+- `/web/verificar`: popover «¿Dónde está el código?» (el código va dentro del QR del PDF); auténtico en tarjeta verde con insignia y tabla, inexistente en alerta roja.
+- `/web/blog`: carrusel con las 5 fotos locales de `frontend/img/fotos`. `/web/servicios`: grilla de tarjetas por tipo de servicio con cantidad y precio desde (`TipoServicio`).
+- `frontend/js/web.js` inicializa tooltips y popovers desde un archivo externo, cargado después del bundle de Bootstrap; sin código en línea.
+- Pruebas: 6 nuevas en `PaginasWebIT` (script propio, contacto, verificación, carrusel, tarjetas y tooltips solo con texto). Total: 413 pruebas.
+
 ## MK38 — Documentación del estado final
 - `docs/SEGURIDAD.md`: resultado de OWASP ZAP 2.17.0 (sin sesión: 0 altas, 2 medias, 0 bajas, 2 informativas; con token de Admin: 0 altas), CSRF en `/web/**` y nueva sección de roles con Spring Security y sus pruebas 401/403.
 - `docs/PLAN_DE_PRUEBAS.md`: 11 casos del proyecto final (MW-01 a MW-11), 82 en total; E9-01, E9-02, E9-03 y MW-11 aprobados.
