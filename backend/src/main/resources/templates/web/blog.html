@@ -1,29 +1,33 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{web/fragmentos :: cabeza('Blog')}"></head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 <header th:replace="~{web/fragmentos :: encabezado('blog')}"></header>
 
-<main class="web-contenido">
-    <h1>Blog Vamos Pet</h1>
-    <p class="web-intro">Consejos de nuestro equipo para el cuidado y la salud de tu mascota.</p>
+<main class="container web-contenido flex-grow-1">
+    <h1 class="mb-2">Blog Vamos Pet</h1>
+    <p class="lead web-intro mb-4">Consejos de nuestro equipo para el cuidado y la salud de tu mascota.</p>
 
-    <div class="web-vacio" th:if="${#lists.isEmpty(articulos)}">
+    <div class="alert alert-light border text-center py-4" th:if="${#lists.isEmpty(articulos)}">
         Aún no hay artículos publicados. Vuelve pronto.
     </div>
 
-    <div class="web-articulos" th:unless="${#lists.isEmpty(articulos)}">
-        <article class="web-articulo" th:each="articulo : ${articulos}">
-            <p class="web-categoria" th:unless="${#strings.isEmpty(articulo.categoria)}" th:text="${articulo.categoria}"></p>
-            <h2 th:text="${articulo.titulo}"></h2>
-            <p class="web-meta">
-                <span th:unless="${#strings.isEmpty(articulo.autor)}" th:text="${articulo.autor}"></span>
-                <time th:if="${articulo.fecha_publicacion != null}"
-                      th:datetime="${#temporals.format(articulo.fecha_publicacion, 'yyyy-MM-dd')}"
-                      th:text="${#temporals.format(articulo.fecha_publicacion, 'dd/MM/yyyy')}"></time>
-            </p>
-            <p class="web-articulo-texto" th:text="${articulo.contenido}"></p>
-        </article>
+    <div class="row g-4" th:unless="${#lists.isEmpty(articulos)}">
+        <div class="col-12 col-md-6 col-lg-4" th:each="articulo : ${articulos}">
+            <article class="card web-tarjeta h-100">
+                <div class="card-body p-4">
+                    <span class="badge text-bg-success mb-3" th:unless="${#strings.isEmpty(articulo.categoria)}" th:text="${articulo.categoria}"></span>
+                    <h2 class="card-title h5" th:text="${articulo.titulo}"></h2>
+                    <p class="card-text web-articulo-texto" th:text="${articulo.contenido}"></p>
+                </div>
+                <div class="card-footer bg-transparent small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
+                    <span th:unless="${#strings.isEmpty(articulo.autor)}" th:text="${articulo.autor}"></span>
+                    <time th:if="${articulo.fecha_publicacion != null}"
+                          th:datetime="${#temporals.format(articulo.fecha_publicacion, 'yyyy-MM-dd')}"
+                          th:text="${#temporals.format(articulo.fecha_publicacion, 'dd/MM/yyyy')}"></time>
+                </div>
+            </article>
+        </div>
     </div>
 </main>
 

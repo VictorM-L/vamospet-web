@@ -20,6 +20,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -35,7 +36,9 @@ class PaginasWebIT {
 
     static final List<String> PAGINAS = List.of("/web/servicios", "/web/blog", "/web/contacto", "/web/verificar", "/web/verificar/codigo-que-no-existe");
 
-    private static final Pattern SCRIPT = Pattern.compile("<script", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SCRIPT = Pattern.compile("<script\\b([^>]*)>(.*?)</script>", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+    private static final Pattern SCRIPT_LOCAL = Pattern.compile("\\s(th:)?src\\s*=\\s*\"(@\\{)?/vendor/[^\"]+\\.js}?\"");
+    private static final Pattern BOOTSTRAP_JS = Pattern.compile("<script src=\"/vendor/bootstrap/js/bootstrap\\.bundle\\.min\\.js\"[^>]*></script>");
     private static final Pattern ESTILO_EN_LINEA = Pattern.compile("\\sstyle\\s*=|<style|th:style", Pattern.CASE_INSENSITIVE);
     private static final Pattern EVENTO_EN_LINEA = Pattern.compile("\\s(th:)?on[a-z]+\\s*=", Pattern.CASE_INSENSITIVE);
     private static final Pattern ATRIBUTO_THYMELEAF = Pattern.compile("\\sth:[a-z]+\\s*=");
@@ -46,7 +49,13 @@ class PaginasWebIT {
 
     private static List<String> problemas(String nombre, String html) {
         List<String> encontrados = new ArrayList<>();
-        if (SCRIPT.matcher(html).find()) encontrados.add(nombre + ": tiene <script>");
+        int etiquetas = contar(html.toLowerCase(), "<script");
+        int locales = 0;
+        Matcher script = SCRIPT.matcher(html);
+        while (script.find()) {
+            if (SCRIPT_LOCAL.matcher(script.group(1)).find() && script.group(2).isBlank()) locales++;
+        }
+        if (etiquetas != locales) encontrados.add(nombre + ": tiene un <script> en línea o que no sale de /vendor");
         if (ESTILO_EN_LINEA.matcher(html).find()) encontrados.add(nombre + ": tiene estilos en línea");
         if (EVENTO_EN_LINEA.matcher(html).find()) encontrados.add(nombre + ": tiene manejadores on...= en línea");
         if (RECURSO_EXTERNO.matcher(html).find()) encontrados.add(nombre + ": carga recursos de otro dominio");
@@ -54,7 +63,7 @@ class PaginasWebIT {
     }
 
     @Test
-    @DisplayName("Las plantillas de /web no tienen scripts, estilos ni eventos en línea, ni recursos de CDN")
+    @DisplayName("Las plantillas de /web no tienen scripts en línea (solo archivos de /vendor), ni estilos o eventos en línea, ni CDN")
     void plantillasLimpias() throws Exception {
         Resource[] plantillas = new PathMatchingResourcePatternResolver().getResources("classpath:/templates/web/*.html");
         assertTrue(plantillas.length >= 5, "No se encontraron las plantillas de /web");
@@ -136,5 +145,46 @@ class PaginasWebIT {
         for (String pagina : List.of("/web/servicios", "/web/blog", "/web/contacto", "/web/verificar")) {
             assertTrue(inicio.contains("href=\"" + pagina + "\""), "Falta el enlace a " + pagina);
         }
+    }
+
+    @Test
+    @DisplayName("Bootstrap 5 se carga local en cada página /web: su CSS antes de web.css y un solo bundle JS desde /vendor")
+    void bootstrapLocal() throws Exception {
+        for (String pagina : PAGINAS) {
+            String html = mvc.perform(get(pagina)).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            int css = html.indexOf("href=\"/vendor/bootstrap/css/bootstrap.min.css\"");
+            int propio = html.indexOf("href=\"/css/web.css\"");
+            assertTrue(css > 0, pagina + " no carga bootstrap.min.css");
+            assertTrue(css < propio, pagina + " carga web.css antes que Bootstrap");
+            assertTrue(html.indexOf("href=\"/css/fuentes.css\"") > 0, pagina + " no carga las fuentes");
+            Matcher js = BOOTSTRAP_JS.matcher(html);
+            assertTrue(js.find(), pagina + " no carga el bundle de Bootstrap");
+            assertFalse(js.find(), pagina + " carga el bundle dos veces");
+        }
+        String css = mvc.perform(get("/vendor/bootstrap/css/bootstrap.min.css")).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(css.contains("Bootstrap  v5.3.9"));
+        assertEquals(200, mvc.perform(get("/vendor/bootstrap/js/bootstrap.bundle.min.js")).andReturn().getResponse().getStatus());
+        assertTrue(mvc.perform(get("/vendor/bootstrap/LICENSE")).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8).contains("The MIT License"));
+        assertTrue(mvc.perform(get("/vendor/LICENCIAS.txt")).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8).contains("Bootstrap 5.3.9 (bootstrap/)"));
+    }
+
+    @Test
+    @DisplayName("Cada página /web tiene la navbar responsiva con botón de celular, menú colapsable y la rejilla del pie")
+    void navbarResponsiva() throws Exception {
+        for (String pagina : PAGINAS) {
+            String html = mvc.perform(get(pagina)).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+            for (String pieza : List.of("class=\"navbar navbar-expand-lg\"", "class=\"navbar-toggler\"", "data-bs-toggle=\"collapse\"",
+                    "data-bs-target=\"#menu-web\"", "aria-controls=\"menu-web\"", "class=\"collapse navbar-collapse\" id=\"menu-web\"",
+                    "class=\"navbar-toggler-icon\"", "class=\"container\"", "class=\"row g-4\"", "class=\"col-12 col-md-6\"")) {
+                assertTrue(html.contains(pieza), pagina + " no tiene " + pieza);
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("Bootstrap no entra en la SPA: index.html no lo carga")
+    void spaSinBootstrap() throws Exception {
+        String inicio = mvc.perform(get("/index.html")).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertFalse(inicio.contains("bootstrap"));
     }
 }

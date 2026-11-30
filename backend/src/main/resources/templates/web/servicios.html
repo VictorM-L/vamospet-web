@@ -1,44 +1,100 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{web/fragmentos :: cabeza('Servicios')}"></head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 <header th:replace="~{web/fragmentos :: encabezado('servicios')}"></header>
 
-<main class="web-contenido">
-    <h1>Servicios y precios</h1>
-    <p class="web-intro">Estos son los servicios que atendemos hoy, con su precio base y el tiempo aproximado de atención.</p>
+<main class="container web-contenido flex-grow-1">
+    <h1 class="mb-2">Servicios y precios</h1>
+    <p class="lead web-intro mb-4">Estos son los servicios que atendemos hoy, con su precio base y el tiempo aproximado de atención.</p>
 
-    <div class="web-vacio" th:if="${#lists.isEmpty(servicios)}">
-        Todavía no hay servicios publicados. Escríbenos desde <a th:href="@{/web/contacto}">contacto</a> y te orientamos.
+    <div class="alert alert-light border text-center py-4" th:if="${#lists.isEmpty(servicios)}">
+        Todavía no hay servicios publicados. Escríbenos desde <a class="alert-link" th:href="@{/web/contacto}">contacto</a> y te orientamos.
     </div>
 
-    <div class="web-tabla-contenedor" th:unless="${#lists.isEmpty(servicios)}">
-        <table class="web-tabla">
-            <caption>Servicios activos de la clínica</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Servicio</th>
-                    <th scope="col">Tipo</th>
-                    <th scope="col">Duración</th>
-                    <th scope="col" class="web-numero">Precio base</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="servicio : ${servicios}">
-                    <td>
-                        <strong th:text="${servicio.nombre}"></strong>
-                        <p class="web-descripcion" th:unless="${#strings.isEmpty(servicio.descripcion)}" th:text="${servicio.descripcion}"></p>
-                        <span class="web-etiqueta" th:if="${servicio.requiere_pago_previo}">Pago previo</span>
-                    </td>
-                    <td th:text="${servicio.tipo}"></td>
-                    <td th:if="${servicio.duracion_min != null}" th:text="|${servicio.duracion_min} min|"></td>
-                    <td th:unless="${servicio.duracion_min != null}">No indicada</td>
-                    <td class="web-numero" th:if="${servicio.precio_base != null}" th:text="|S/ ${#numbers.formatDecimal(servicio.precio_base, 1, 'COMMA', 2, 'POINT')}|"></td>
-                    <td class="web-numero" th:unless="${servicio.precio_base != null}">Consultar</td>
-                </tr>
-            </tbody>
-        </table>
+    <div class="card web-tarjeta" th:unless="${#lists.isEmpty(servicios)}">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle web-tabla">
+                <caption class="px-3">Servicios activos de la clínica</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-3">Servicio</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Duración</th>
+                        <th scope="col" class="text-end pe-3">Precio base</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="servicio : ${servicios}">
+                        <td class="ps-3">
+                            <strong th:text="${servicio.nombre}"></strong>
+                            <span class="badge text-bg-warning ms-1" th:if="${servicio.requiere_pago_previo}">Pago previo</span>
+                            <p class="web-descripcion mb-0 mt-1" th:unless="${#strings.isEmpty(servicio.descripcion)}" th:text="${servicio.descripcion}"></p>
+                        </td>
+                        <td><span class="badge rounded-pill text-bg-light border" th:text="${servicio.tipo}"></span></td>
+                        <td th:if="${servicio.duracion_min != null}" th:text="|${servicio.duracion_min} min|"></td>
+                        <td th:unless="${servicio.duracion_min != null}">No indicada</td>
+                        <td class="text-end text-nowrap pe-3" th:if="${servicio.precio_base != null}" th:text="|S/ ${#numbers.formatDecimal(servicio.precio_base, 1, 'COMMA', 2, 'POINT')}|"></td>
+                        <td class="text-end pe-3" th:unless="${servicio.precio_base != null}">Consultar</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
+
+    <section class="mt-5" aria-labelledby="titulo-preguntas">
+        <h2 id="titulo-preguntas" class="h3 mb-3">Preguntas frecuentes</h2>
+        <div class="accordion" id="preguntas">
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-cancelar" aria-expanded="false" aria-controls="pregunta-cancelar">¿Con cuánta anticipación puedo cancelar una cita?</button>
+                </h3>
+                <div id="pregunta-cancelar" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Puedes cancelarla tú mismo desde tu cuenta hasta <strong th:text="|${clinica.horas_cancelacion} horas|"></strong> antes. Si falta menos, usa «Solicitar cancelación» y la clínica te responderá.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-pago" aria-expanded="false" aria-controls="pregunta-pago">¿Qué significa «Pago previo»?</button>
+                </h3>
+                <div id="pregunta-pago" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        Los servicios con la insignia <span class="badge text-bg-warning">Pago previo</span> se pagan antes de la atención.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-emergencias" aria-expanded="false" aria-controls="pregunta-emergencias">¿Atienden emergencias?</button>
+                </h3>
+                <div id="pregunta-emergencias" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body">
+                        <span th:if="${clinica.emergencias_24h}">Sí, atendemos emergencias las 24 horas.</span>
+                        <span th:unless="${clinica.emergencias_24h}">Atendemos emergencias dentro de nuestro horario de atención. Llámanos antes de venir.</span>
+                        <span th:unless="${#strings.isEmpty(clinica.telefono)}">Teléfono: <a th:href="|tel:${clinica.telefono}|" th:text="${clinica.telefono}"></a>.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" th:unless="${#strings.isEmpty(clinica.horario_atencion)}">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-horario" aria-expanded="false" aria-controls="pregunta-horario">¿En qué horario atienden?</button>
+                </h3>
+                <div id="pregunta-horario" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body" th:text="${clinica.horario_atencion}"></div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pregunta-hospedaje" aria-expanded="false" aria-controls="pregunta-hospedaje">¿A qué hora se recibe y se entrega a las mascotas de hospedaje?</button>
+                </h3>
+                <div id="pregunta-hospedaje" class="accordion-collapse collapse" data-bs-parent="#preguntas">
+                    <div class="accordion-body" th:text="|Los ingresos y salidas se atienden todos los días de ${clinica.hospedaje_apertura}:00 a ${clinica.hospedaje_cierre}:00.|"></div>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer th:replace="~{web/fragmentos :: pie}"></footer>
