@@ -31,6 +31,7 @@ public class WebServiciosController {
                 .sorted(ORDEN)
                 .toList();
         modelo.addAttribute("servicios", activos);
+        modelo.addAttribute("tipos", TipoServicio.resumir(activos));
         return VISTA;
     }
 }

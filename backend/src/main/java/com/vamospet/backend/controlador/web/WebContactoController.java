@@ -43,6 +43,16 @@ public class WebContactoController {
         return ContactoRequest.ASUNTOS;
     }
 
+    @ModelAttribute("limitePorConexion")
+    public int limitePorConexion() {
+        return ContactoService.MAXIMO_POR_IP_HORA;
+    }
+
+    @ModelAttribute("limitePorCorreo")
+    public int limitePorCorreo() {
+        return ContactoService.MAXIMO_POR_CORREO_HORA;
+    }
+
     @GetMapping
     public String formulario(@RequestParam(required = false) String enviado, Model modelo) {
         modelo.addAttribute("contacto", new FormularioContacto());

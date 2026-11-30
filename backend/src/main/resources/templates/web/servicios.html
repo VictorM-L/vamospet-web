@@ -12,6 +12,18 @@
         Todavía no hay servicios publicados. Escríbenos desde <a class="alert-link" th:href="@{/web/contacto}">contacto</a> y te orientamos.
     </div>
 
+    <div class="row g-4 mb-5" th:unless="${#lists.isEmpty(tipos)}">
+        <div class="col-12 col-md-6 col-lg-4" th:each="grupo : ${tipos}">
+            <div class="card web-tarjeta h-100 web-tarjeta-tipo">
+                <div class="card-body p-4">
+                    <h2 class="h5 card-title" th:text="${grupo.tipo}"></h2>
+                    <p class="card-text text-body-secondary mb-2" th:text="${grupo.cantidad} + (${grupo.cantidad == 1} ? ' servicio' : ' servicios')"></p>
+                    <p class="card-text fs-5 fw-semibold mb-0" th:if="${grupo.desde != null}" th:text="|Desde S/ ${#numbers.formatDecimal(grupo.desde, 1, 'COMMA', 2, 'POINT')}|"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="card web-tarjeta" th:unless="${#lists.isEmpty(servicios)}">
         <div class="table-responsive">
             <table class="table table-hover align-middle web-tabla">
