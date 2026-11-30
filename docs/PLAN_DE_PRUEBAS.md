@@ -2,21 +2,21 @@
 
 ## 1. Alcance
 
-Se prueba la plataforma completa (API, web y base de datos) tal como queda al cierre de la Etapa 9: registro y sesión, roles, citas y servicios clínicos, tienda y venta con receta, cobros y comprobantes, contacto y configuración, seguridad, operación y respaldos. No se prueba la publicación en internet, porque el sistema todavía no se publica.
+Se prueba la plataforma completa (API, web y base de datos) tal como queda al cierre de la Etapa 9 y del proyecto final de Marcos de Desarrollo Web: registro y sesión, roles (matriz `PermisosApi` y Spring Security), citas y servicios clínicos, tienda y venta con receta, cobros y comprobantes, contacto y configuración, páginas públicas `/web/**` (Thymeleaf y Bootstrap 5), seguridad, operación y respaldos. No se prueba la publicación en internet, porque el sistema todavía no se publica.
 
 ## 2. Niveles y herramientas
 
 | Nivel | Qué cubre | Herramienta | Quién lo ejecuta |
 |---|---|---|---|
 | Unitarias | Reglas de negocio de cada servicio, con dependencias simuladas | JUnit 5 + Mockito (`*Test`) | `.\mvnw.cmd test` |
-| Integración | Endpoints completos con base H2, token y matriz de acceso | MockMvc (`*IT`) | `.\mvnw.cmd test` |
-| API manual | Flujos principales y casos de seguridad contra el backend real | Postman (`postman/`) | Equipo |
+| Integración | Endpoints completos con base H2, token, matriz de acceso, roles de Spring Security y páginas Thymeleaf | MockMvc (`*IT`) | `.\mvnw.cmd test` |
+| API manual | Flujos principales y casos de seguridad contra el backend real | Postman (`postman/`, 37 peticiones y 63 pruebas) | Equipo |
 | Funcionales | Casos de esta matriz, en la web | Navegador | Equipo |
 | Aceptación (UAT) | Cada rol confirma que el sistema sirve para su trabajo | `docs/pruebas/UAT.md` | Usuarios de cada rol |
 | Usabilidad | Facilidad de uso con tareas cronometradas | `docs/pruebas/USABILIDAD.md` | Equipo con 3 a 5 personas |
 | Accesibilidad | Contraste, teclado, etiquetas | `docs/pruebas/ACCESIBILIDAD.md` | Equipo |
 | Compatibilidad | Chrome, Edge, Firefox y móvil | `docs/pruebas/NAVEGADORES.md` | Equipo |
-| Seguridad | Inyección SQL, XSS, CSRF, acceso | `SeguridadIT`, Postman, OWASP ZAP (`docs/SEGURIDAD.md`) | Automático y equipo |
+| Seguridad | Inyección SQL, XSS, CSRF, acceso por rol (401/403), cabeceras | `SeguridadIT`, `RolesSpringSecurityIT`, `FiltroJwtTest`, `PaginasWebIT`, Postman, OWASP ZAP 2.17.0 (`docs/SEGURIDAD.md`) | Automático y equipo |
 | Respaldo | Respaldo y restauración | `docs/RESPALDOS.md` | Equipo |
 
 ## 3. Entorno
@@ -27,7 +27,7 @@ Se prueba la plataforma completa (API, web y base de datos) tal como queda al ci
 
 ## 4. Criterios
 
-- **Entrada:** `.\mvnw.cmd test` en verde y la colección de Postman sin fallos.
+- **Entrada:** `.\mvnw.cmd test` en verde (407 pruebas, 0 fallos) y la colección de Postman sin fallos (63/63).
 - **Aprobado:** el resultado obtenido coincide con el esperado. Se anota la fecha y quién lo probó.
 - **Fallido:** se abre un Issue con la plantilla "Error encontrado", con su ID de caso y captura.
 - **Salida:** todos los casos de prioridad alta aprobados y ningún error abierto que impida usar un flujo principal.
@@ -35,6 +35,8 @@ Se prueba la plataforma completa (API, web y base de datos) tal como queda al ci
 Estados posibles en la columna Estado: `Pendiente`, `Aprobado`, `Fallido (#issue)`, `Bloqueado`.
 
 ## 5. Matriz de casos
+
+La matriz tiene 82 casos: 71 de las etapas 1 a 9 y 11 del proyecto final de Marcos de Desarrollo Web (MW-01 a MW-11).
 
 ### Etapa 1 — Registro, inicio de sesión, recuperación y sesión
 
@@ -140,9 +142,9 @@ Estados posibles en la columna Estado: `Pendiente`, `Aprobado`, `Fallido (#issue
 
 | ID | Módulo | Rol | Precondición | Pasos | Resultado esperado | Estado |
 |---|---|---|---|---|---|---|
-| E9-01 | Pruebas | Equipo | JDK 25 | `.\mvnw.cmd test` | 0 fallos (357 pruebas o más) | Pendiente |
-| E9-02 | Postman | Equipo | Backend encendido | Correr la colección completa | Todas las pruebas pasan | Pendiente |
-| E9-03 | Seguridad | Equipo | Postman | Inyección SQL en el login (carpeta 6) | 401, sin token | Pendiente |
+| E9-01 | Pruebas | Equipo | JDK 25 | `.\mvnw.cmd test` | 407 pruebas, 0 fallos | Aprobado |
+| E9-02 | Postman | Equipo | Backend encendido | Correr la colección completa | 63/63 pruebas pasan | Aprobado |
+| E9-03 | Seguridad | Equipo | Postman | Inyección SQL en el login (carpeta 6) | 401, sin token | Aprobado |
 | E9-04 | Seguridad | Auxiliar | Mensaje con `<script>` en contacto | Abrir la bandeja | Se ve el texto, no se ejecuta | Pendiente |
 | E9-05 | Operación | Equipo | Ninguna | `.\mvnw.cmd clean package` y `java -jar target\vamospet.jar --spring.profiles.active=prod` | La web y la API funcionan en `http://localhost:8080` | Pendiente |
 | E9-06 | Actuator | Admin / Auxiliar | Tokens de ambos | `GET /actuator/health` | Admin 200 con `"status":"UP"`; Auxiliar 403; sin token 401 | Pendiente |
@@ -152,15 +154,34 @@ Estados posibles en la columna Estado: `Pendiente`, `Aprobado`, `Fallido (#issue
 | E9-10 | Restauración | Equipo | Caso E9-08 | `herramientas\restaurar.ps1 -Respaldo <carpeta>` | Base `vamospet_restaurada` con los mismos conteos que `vamospet_db` | Pendiente |
 | E9-11 | Git | Equipo | Rama `feature/*` | Abrir un PR a `develop` con revisor | La plantilla se llena y otro integrante aprueba | Pendiente |
 
+### Proyecto final de Marcos de Desarrollo Web — Páginas `/web/**`, roles en Spring Security y ZAP
+
+| ID | Módulo | Rol | Precondición | Pasos | Resultado esperado | Estado |
+|---|---|---|---|---|---|---|
+| MW-01 | Contacto web | Visitante | Ninguna | Abrir `/web/contacto` y pulsar "Enviar mensaje" con todo vacío | Cada campo obligatorio se marca en rojo con su mensaje (`is-invalid`, `invalid-feedback`) y el aviso rojo arriba; no se guarda nada | Pendiente |
+| MW-02 | Contacto web | Visitante | 5 mensajes desde el mismo equipo en la última hora | Enviar un sexto mensaje válido | Aviso "Recibimos varios mensajes desde tu conexión…" (429); no se guarda | Pendiente |
+| MW-03 | Verificación | Visitante | Código real de un comprobante | Abrir `/web/verificar`, pegar el código y verificar; luego cambiar una letra | "Comprobante auténtico" con tipo, número, monto y fecha; con el código alterado, "No encontramos este comprobante" (404) | Pendiente |
+| MW-04 | Servicios web | Visitante | Servicios activos e inactivos | Abrir `/web/servicios` | Solo los activos, con precio y duración; insignia "Pago previo" donde corresponde; preguntas frecuentes en acordeón con los datos de la configuración | Pendiente |
+| MW-05 | Blog web | Visitante | Ningún artículo activo | Abrir `/web/blog` | Aviso "Aún no hay artículos publicados."; con artículos, tarjetas del más reciente al más antiguo | Pendiente |
+| MW-06 | Bootstrap | Visitante | Ninguna | Ver las 4 páginas `/web/**` en PC y en celular (F12 → modo celular) | En celular el menú se vuelve ☰ y abre y cierra; la tabla de servicios se desplaza de lado; paleta verde #158A55 y fuentes Poppins y Fraunces | Pendiente |
+| MW-07 | CSP | Visitante | Ninguna | F12 → Red y Consola en las 4 páginas `/web/**` | `Content-Security-Policy` sin `'unsafe-inline'`; Bootstrap se carga desde `localhost`; ningún error de CSP | Pendiente |
+| MW-08 | Cookie CSRF | Visitante | Ninguna | Abrir `/web/contacto` → F12 → Aplicación → Cookies | `XSRF-TOKEN` con `HttpOnly` y `SameSite=Lax`; no hay `JSESSIONID` | Pendiente |
+| MW-09 | Roles | Cliente | `tokenCliente` en Postman | `GET /api/roles` | 403 "Tu rol no tiene permiso para esta operación." | Pendiente |
+| MW-10 | Roles | Auxiliar / Veterinario | `tokenAux` y `tokenVet` en Postman | `POST /api/veterinario/cirugias/agendar` con `tokenAux`; `GET /api/auxiliar/emergencia/pendientes` con `tokenVet` | El primero responde 403; el segundo, 200 | Pendiente |
+| MW-11 | OWASP ZAP | Equipo | ZAP 2.17.0, backend en `dev` | Escaneo sin sesión y con token de Admin (`docs/SEGURIDAD.md`, sección 6) | Sin sesión: 0 altas, 2 medias (CSP con `'unsafe-inline'` en la SPA), 0 bajas, 2 informativas; con token: 0 altas; `/web/**` sin alertas | Aprobado |
+
 ## 6. Pruebas automáticas existentes
+
+Resultado de `.\mvnw.cmd test`: **407 pruebas, 0 fallos**. Postman: **63/63** (37 peticiones en 7 carpetas).
 
 | Área | Clases |
 |---|---|
 | Cuenta y recuperación | `CodigoServiceTest`, `RecuperacionServiceTest`, `ReglasCuentaValidacionTest`, `DniValidoValidatorTest`, `CuentaControllerIT` |
-| Roles y acceso | `PermisosApiTest`, `MatrizAccesoIT`, `IdentidadPorTokenIT`, `CitaRolesIT` |
+| Roles y acceso | `PermisosApiTest`, `MatrizAccesoIT`, `IdentidadPorTokenIT`, `CitaRolesIT`, `FiltroJwtTest`, `RolesSpringSecurityIT` |
 | Agenda, cirugías, estancias, viajes | `AgendaServiceTest`, `CitaServiceTest`, `CirugiaServiceTest`, `ExamenServiceTest`, `EstanciaGuarderiaTest`, `EstanciaCalculosTest`, `ViajeDocumentosTest`, `Etapa3IT` |
 | Atención clínica y emergencias | `AtencionMedicaServiceTest`, `EmergenciaServiceTest`, `ArchivoClinicoValidadorTest` |
 | Tienda y ventas | `InventarioServiceTest`, `VentaServiceTest`, `VentaRecetaIT`, `BorradosSegurosIT`, `BannerServiceTest`, `BannerIT` |
 | Contacto, configuración y PDF | `ContactoServiceTest`, `ConfiguracionServiceTest`, `ComprobantePdfServiceTest`, `PagoCorreoTest`, `ContactoConfiguracionIT` |
 | Seguridad | `ClaveServiceTest`, `JwtServiceTest`, `IntentosLoginServiceTest`, `SesionIT`, `SeguridadIT` |
 | Reportes | `ReporteExcelServiceTest`, `ReporteFormalControllerIT` |
+| Páginas `/web/**` (Thymeleaf y Bootstrap) | `FormularioContactoTest`, `WebContactoIT`, `WebVerificarIT`, `WebServiciosBlogIT`, `PaginasWebIT` |

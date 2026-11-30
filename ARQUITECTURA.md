@@ -7,7 +7,7 @@
 
 | Capa | Tecnología | Ubicación |
 |------|-----------|-----------|
-| Frontend | HTML + CSS + JavaScript (SPA ligera, sin framework) servida por el mismo backend (en `prod`, desde el JAR) | `frontend/` |
+| Frontend | HTML + CSS + JavaScript (SPA ligera, sin framework) servida por el mismo backend (en `prod`, desde el JAR); páginas públicas `/web/**` con Thymeleaf y Bootstrap 5.3.9 local | `frontend/`, `backend/src/main/resources/templates/web/` |
 | Backend | Java 25, Spring Boot 4.0.5 (API REST) | `backend/` |
 | Base de datos | PostgreSQL (`vamospet_db`) | `db/` |
 | Servicios externos | Gmail SMTP (notificaciones), Gemini (asistente de IA) | Claves en `backend/.env.properties` |
@@ -29,7 +29,9 @@ flowchart LR
 | `repositorio` | Acceso a datos (Spring Data JPA) | `ProductoRepository` |
 | `servicio` | Reglas de negocio | `InventarioService`, `AgendaService`, `ReporteService`, `ReporteExcelService`, `ReportePdfService`, `NotificacionService`, `ComprobantePdfService` |
 | `controlador` | Endpoints REST `/api/...` | `UsuarioController`, `ReporteFormalController`, `PedidoDetalleController` |
-| `config` | Seguridad, tareas programadas, migraciones al arranque | `SecurityConfig`, `ProgramacionConfig`, `MigracionContrasenas` |
+| `controlador.web` | Páginas Thymeleaf `/web/...` (`@Controller`) | `WebContactoController`, `WebVerificarController`, `WebServiciosController`, `WebBlogController` |
+| `config` | Seguridad, tareas programadas, recursos web e interceptor | `SecurityConfig`, `ProgramacionConfig`, `WebConfig` |
+| `seguridad` | Token JWT, sesión, roles como autoridades y respuestas 401/403 | `JwtService`, `FiltroJwt`, `SesionService`, `RespuestaSeguridad` |
 
 Flujo típico: `Controlador → Servicio → Repositorio → PostgreSQL`.
 
@@ -68,7 +70,7 @@ erDiagram
 3. **Reportes con estructura común** (`ReporteService.Tabla`): un solo generador de datos y dos exportadores (`ReportePdfService`, `ReporteExcelService`).
 4. **Notificaciones por canales** (`CanalNotificacion`): hoy solo correo; añadir otro canal no cambia el servicio.
 5. **Franja fija de 30 minutos** por cita (constante en `AgendaService`).
-6. **Seguridad por capas:** contraseñas con BCrypt, roles de PostgreSQL de mínimo privilegio (`db/17_roles_postgres.sql`) y credenciales fuera del código (`backend/.env.properties` o variables de entorno). El token JWT llega en el MK29.
+6. **Seguridad por capas:** contraseñas con BCrypt, roles de PostgreSQL de mínimo privilegio (`db/17_roles_postgres.sql`) y credenciales fuera del código (`backend/.env.properties` o variables de entorno). Token JWT desde el MK29 y roles de Spring Security desde el MK36.
 
 ## 6. Librerías y para qué se usan
 
@@ -114,11 +116,13 @@ Los nombres de tabla van en singular, como el resto del esquema (`orden_examen`,
 | BCrypt para contraseñas | Activo. Una clave en texto plano ya no entra; en una base nueva se cifran con `db/18_cifrar_claves_pendientes.sql` | `ClaveService` |
 | Regla de contraseña: 8 a 64 caracteres, al menos una letra y un número | Activo en registro, activación de cuenta y recuperación; la página muestra la misma lista | `ReglasCuenta`, `app.js` (`REQUISITOS_CLAVE`) |
 | Roles de PostgreSQL (`app_escritura` sin DELETE salvo 5 tablas, `app_lectura`) | Script listo | `db/17_roles_postgres.sql` |
-| Credenciales fuera del código | Activo | `application.properties` lee `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `GEMINI_API_KEY` |
-| Cabeceras CSP, X-Frame-Options y nosniff | Activo; la política se ajusta a la web servida por el JAR (detalle en `docs/SEGURIDAD.md`) | `SecurityConfig` |
+| Credenciales fuera del código | Activo | `application.properties` lee `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `GEMINI_API_KEY`, `JWT_SECRET` |
+| Cabeceras CSP, X-Frame-Options y nosniff | Activo. La SPA usa una política con `'unsafe-inline'` (límite conocido); `/web/**` usa una política estricta sin `'unsafe-inline'` (detalle en `docs/SEGURIDAD.md`) | `SecurityConfig` |
+| CSRF en `/web/**` | Activo: cookie `XSRF-TOKEN` con `HttpOnly` y `SameSite=Lax`, campo `_csrf` en el formulario. La API `/api/**` sigue sin estado y sin CSRF | `SecurityConfig` (`paginasWeb`) |
+| Roles con Spring Security | Activo. `FiltroJwt` carga `ROLE_ADMIN`, `ROLE_CLIENTE`, `ROLE_VETERINARIO` o `ROLE_AUXILIAR`; 14 reglas `hasRole`/`hasAnyRole` cubren 60 rutas y nunca son más estrictas que `PermisosApi` | `FiltroJwt`, `SecurityConfig`, `RespuestaSeguridad` |
 | Bloqueo del login: 5 intentos fallidos → 15 minutos por correo | Activo (en memoria) | `IntentosLoginService` |
 | `/actuator/health` solo Admin | Activo | `SecurityConfig` |
-| Matriz de acceso por rol (183 operaciones) con la identidad tomada del token | Activo. Sin token o con token vencido: 401; rol sin permiso o dato ajeno: 403. Los controladores leen quién pregunta con `UsuarioActual.id()` (del token), nunca de un parámetro `usuarioId` o `usuario_id`; si el navegador lo envía, debe coincidir con el token. `MatrizAccesoIT` falla si un endpoint vuelve a pedir ese parámetro | `PermisosApi`, `InterceptorPermisos` |
+| Matriz de acceso por rol (183 operaciones de la API y 6 rutas públicas `/web/**`: 189 reglas) con la identidad tomada del token | Activo. Sin token o con token vencido: 401; rol sin permiso o dato ajeno: 403. Los controladores leen quién pregunta con `UsuarioActual.id()` (del token), nunca de un parámetro `usuarioId` o `usuario_id`; si el navegador lo envía, debe coincidir con el token. `MatrizAccesoIT` falla si un endpoint vuelve a pedir ese parámetro | `PermisosApi`, `InterceptorPermisos` |
 | Escape de HTML en el frontend | Activo (`esc()` en `app.js`) | `frontend/` |
 | Token JWT (HS256, firmado con `JWT_SECRET`) | Activo. Se entrega al iniciar sesión y viaja en `Authorization: Bearer`. Cliente: vence a los 20 minutos sin actividad (el navegador lo renueva con `POST /api/sesion/renovar` mientras hay actividad). Personal: 8 horas desde que entró, sin renovación. `POST /api/sesion/cerrar` lo invalida | `JwtService`, `FiltroJwt`, `SesionService`, `SecurityConfig`, `app.js` |
 | Descarga de PDF y archivos | Con token (el navegador los pide con `fetch` y los abre desde memoria); ya no se aceptan enlaces con `?usuarioId=` solo | `abrirArchivoApi` en `app.js` |
@@ -126,7 +130,8 @@ Los nombres de tabla van en singular, como el resto del esquema (`orden_examen`,
 ## 8. Pruebas
 
 - Unitarias: `AgendaServiceTest`, `InventarioServiceTest` (con lotes), `ReporteExcelServiceTest`, `ArchivoClinicoValidadorTest`, `ExamenServiceTest`, `AtencionMedicaServiceTest`, `EmergenciaServiceTest` (`.\mvnw.cmd test`), sin necesidad de PostgreSQL.
-- Integración: las clases `*IT` (por ejemplo `ReporteFormalControllerIT`, `VentaRecetaIT`, `MatrizAccesoIT`) con base H2 en memoria (perfil `test`). El `pom.xml` las incluye en surefire, así que `.\mvnw.cmd test` corre unitarias e integración juntas.
+- Integración: las clases `*IT` (por ejemplo `ReporteFormalControllerIT`, `VentaRecetaIT`, `MatrizAccesoIT`, `RolesSpringSecurityIT`, `PaginasWebIT`) con base H2 en memoria (perfil `test`). El `pom.xml` las incluye en surefire, así que `.\mvnw.cmd test` corre unitarias e integración juntas.
+- Resultado actual: 407 pruebas, 0 fallos. Postman: 63/63. Detalle en `docs/PLAN_DE_PRUEBAS.md`.
 
 ## 9. Limitaciones conocidas
 
