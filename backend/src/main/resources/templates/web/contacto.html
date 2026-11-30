@@ -27,8 +27,11 @@
                         <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label class="form-label" for="telefono">Teléfono <span class="text-body-secondary fw-normal">(opcional)</span></label>
-                        <input type="tel" class="form-control" th:field="*{telefono}" maxlength="9" inputmode="numeric" autocomplete="tel" th:errorclass="is-invalid">
+                        <label class="form-label" for="telefono">Celular <span class="text-body-secondary fw-normal">(opcional)</span></label>
+                        <input type="tel" class="form-control" th:field="*{telefono}" maxlength="9" inputmode="numeric" autocomplete="tel" th:errorclass="is-invalid"
+                               data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover focus"
+                               data-bs-title="9 dígitos que empiezan con 9, sin espacios ni +51">
+                        <div id="telefono-formato" class="form-text">9 dígitos que empiezan con 9.</div>
                         <div class="invalid-feedback" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
                     </div>
                     <div class="col-12 col-md-6">
@@ -51,6 +54,7 @@
                 </div>
                 <div class="mt-4">
                     <button type="submit" class="btn btn-success btn-lg rounded-pill px-4">Enviar mensaje</button>
+                    <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#modal-datos">¿Cómo usamos tus datos?</button>
                 </div>
             </form>
         </div>
@@ -68,6 +72,72 @@
                 </div>
             </div>
         </aside>
+    </div>
+
+    <section class="mt-5" aria-labelledby="titulo-preguntas-contacto">
+        <h2 id="titulo-preguntas-contacto" class="h3 mb-3">Preguntas frecuentes</h2>
+        <div class="accordion" id="preguntas-contacto">
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#contacto-respuesta" aria-expanded="false" aria-controls="contacto-respuesta">¿A qué correo llega la respuesta?</button>
+                </h3>
+                <div id="contacto-respuesta" class="accordion-collapse collapse" data-bs-parent="#preguntas-contacto">
+                    <div class="accordion-body">Al correo que escribas en el formulario. El personal de la clínica responde desde su bandeja de mensajes de contacto.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#contacto-limite" aria-expanded="false" aria-controls="contacto-limite">¿Cuántos mensajes puedo enviar?</button>
+                </h3>
+                <div id="contacto-limite" class="accordion-collapse collapse" data-bs-parent="#preguntas-contacto">
+                    <div class="accordion-body" th:text="|Hasta ${limitePorCorreo} por hora con el mismo correo y hasta ${limitePorConexion} por hora desde la misma conexión. Si pasas el límite, verás un aviso y podrás intentarlo más tarde.|"></div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#contacto-celular" aria-expanded="false" aria-controls="contacto-celular">¿Es obligatorio el celular?</button>
+                </h3>
+                <div id="contacto-celular" class="accordion-collapse collapse" data-bs-parent="#preguntas-contacto">
+                    <div class="accordion-body">No. Si lo escribes, debe tener 9 dígitos y empezar con 9.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#contacto-emergencia" aria-expanded="false" aria-controls="contacto-emergencia">¿Y si es una emergencia?</button>
+                </h3>
+                <div id="contacto-emergencia" class="accordion-collapse collapse" data-bs-parent="#preguntas-contacto">
+                    <div class="accordion-body">
+                        <span th:if="${clinica.emergencias_24h}">Atendemos emergencias las 24 horas. No uses el formulario: llámanos directamente.</span>
+                        <span th:unless="${clinica.emergencias_24h}">No uses el formulario: llámanos directamente.</span>
+                        <span th:unless="${#strings.isEmpty(clinica.telefono)}">Teléfono: <a th:href="|tel:${clinica.telefono}|" th:text="${clinica.telefono}"></a>.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="modal-datos" tabindex="-1" aria-labelledby="modal-datos-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="modal-datos-titulo">¿Cómo usamos tus datos?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <h3 class="h6">Qué guardamos</h3>
+                    <p>Tu nombre, tu correo, tu celular si lo escribes, el motivo, el mensaje y la dirección IP de la conexión desde la que escribes.</p>
+                    <h3 class="h6">Para qué</h3>
+                    <p>Para responderte por correo. El correo y la dirección IP también sirven para aplicar el límite de mensajes por hora y frenar los envíos automáticos.</p>
+                    <h3 class="h6">Quién los ve</h3>
+                    <p>Solo el personal de la clínica (Auxiliar y Administrador), desde la bandeja de mensajes de contacto.</p>
+                    <h3 class="h6">Cuánto tiempo</h3>
+                    <p class="mb-0">El mensaje queda en la bandeja como Nuevo, Respondido o Archivado.<span th:unless="${#strings.isEmpty(clinica.correo)}"> Si tienes dudas sobre tus datos, escríbenos a <a th:href="|mailto:${clinica.correo}|" th:text="${clinica.correo}"></a>.</span></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
     </div>
 </main>
 
