@@ -34,7 +34,7 @@
 | 7–8 | Integrante 3 | Cliente | Comprobante en "Mis pagos" y verificación por QR | Comprobante verificable |
 | 8–10 | Integrante 4 | Admin | Personal (restablecimiento), configuración, reporte de ingresos en Excel | El Admin supervisa; nunca ve contraseñas |
 | 10–12 | Integrante 4 | Postman | Runner con la carpeta 6 (401, 403, inyección SQL), `/actuator/health` | Token JWT, roles de Spring Security (403 por rol), matriz de 183 operaciones de la API, pruebas de seguridad y resultado de OWASP ZAP |
-| 12–14 | Integrante 5 | Consola y GitHub | `.\mvnw.cmd test` (o su captura), Pull Request con revisión, respaldo y su log | 407 pruebas (0 fallos) y Postman 63/63, flujo con ramas, respaldo diario y prueba de restauración |
+| 12–14 | Integrante 5 | Consola y GitHub | `.\mvnw.cmd test` (o su captura), Pull Request con revisión, respaldo y su log | 413 pruebas (0 fallos) y Postman 63/63, flujo con ramas, respaldo diario y prueba de restauración |
 | 14–15 | Integrante 5 | — | Cierre: lo logrado, límites conocidos y siguientes pasos | Lo que haría falta para publicarlo (`docs/DESPLIEGUE.md`, sección 7) |
 
 Asigna los nombres reales en la columna "Quién" según el reparto del equipo.

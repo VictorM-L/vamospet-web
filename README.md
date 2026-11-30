@@ -6,13 +6,13 @@ Plataforma web para la clínica veterinaria Vamos Pet (Miraflores, Lima): citas,
 
 | Indicador | Resultado |
 |---|---|
-| Pruebas automáticas (`.\mvnw.cmd test`) | 407 pruebas, 0 fallos |
+| Pruebas automáticas (`.\mvnw.cmd test`) | 413 pruebas, 0 fallos |
 | Postman (`postman/`) | 63/63 pruebas, 37 peticiones en 7 carpetas |
 | Matriz de acceso (`PermisosApi`) | 189 reglas: 183 operaciones de la API y 6 rutas públicas `/web/**` |
 | Roles en Spring Security | `ROLE_ADMIN`, `ROLE_CLIENTE`, `ROLE_VETERINARIO`, `ROLE_AUXILIAR`; 14 reglas `hasRole`/`hasAnyRole` sobre 60 rutas |
-| Páginas Thymeleaf con Bootstrap 5 | `/web/servicios`, `/web/blog`, `/web/contacto`, `/web/verificar` |
+| Páginas Thymeleaf con Bootstrap 5 | `/web/servicios` (tarjetas por tipo, tabla y acordeón), `/web/blog` (carrusel y tarjetas), `/web/contacto` (formulario, modal, acordeón y tooltip), `/web/verificar` (popover, tarjeta y alerta) |
 | OWASP ZAP 2.17.0 | Sin sesión: 0 altas, 2 medias, 0 bajas, 2 informativas. Con token: 0 altas (detalle en `docs/SEGURIDAD.md`) |
-| Plan de pruebas | 82 casos (`docs/PLAN_DE_PRUEBAS.md`) |
+| Plan de pruebas | 88 casos (`docs/PLAN_DE_PRUEBAS.md`) |
 
 ## Equipo
 
@@ -54,7 +54,7 @@ Requisitos: JDK 25 y PostgreSQL 18. Maven no hace falta: el proyecto trae `mvnw`
    .\mvnw.cmd spring-boot:run
    ```
    Abre `http://localhost:8080`. En desarrollo el servidor lee `frontend/` directamente: guardas un HTML o JS y recargas. Las páginas Thymeleaf están en `http://localhost:8080/web/servicios` (enlaces en el pie del sitio).
-4. Pruebas: `.\mvnw.cmd test` (unitarias e integración, no necesitan PostgreSQL). Resultado esperado: 407 pruebas, 0 fallos.
+4. Pruebas: `.\mvnw.cmd test` (unitarias e integración, no necesitan PostgreSQL). Resultado esperado: 413 pruebas, 0 fallos.
 5. Producción (JAR):
    ```
    cd backend
@@ -91,7 +91,7 @@ herramientas/ scripts de PowerShell (Git, Milestones, fotos, respaldo y restaura
 | `docs/SEGURIDAD.md` | Inyección SQL, XSS, CSRF, roles con Spring Security (401/403) y resultado de OWASP ZAP 2.17.0 |
 | `docs/OPERACION.md` | Perfiles, empaquetado, Actuator y logs |
 | `postman/LEEME.md` | Cómo correr la colección |
-| `docs/PLAN_DE_PRUEBAS.md` | Plan y matriz de 82 casos (etapas 1 a 9 y proyecto final) |
+| `docs/PLAN_DE_PRUEBAS.md` | Plan y matriz de 88 casos (etapas 1 a 9 y proyecto final) |
 | `docs/pruebas/` | Plantillas de UAT, usabilidad, accesibilidad y navegadores |
 | `docs/RESPALDOS.md` | Respaldo diario, restauración, regla 3-2-1 y mantenimiento |
 | `docs/DESPLIEGUE.md` | Instalación en la clínica, verificación y plan de reversa |
