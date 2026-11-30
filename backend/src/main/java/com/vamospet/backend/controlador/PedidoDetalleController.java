@@ -8,7 +8,6 @@ import com.vamospet.backend.servicio.InventarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -51,32 +50,14 @@ public class PedidoDetalleController {
             Producto p = productoRepositorio.findById(e.getKey()).orElse(null);
             int disponible = p == null ? 0 : inventarioService.stockVendible(p);
             if (p == null || disponible < e.getValue()) {
-                faltantes.add((p != null ? p.getNombre() : "Producto #" + e.getKey())
-                        + " (quedan " + disponible + ")");
+                faltantes.add(InventarioService.describirFaltante(p != null ? p.getNombre() : "Producto #" + e.getKey(),
+                        e.getValue(), disponible, p != null ? p.getStock() : null));
             }
         }
         if (!faltantes.isEmpty()) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of(
-                    "error", "No hay stock suficiente de: " + String.join(", ", faltantes)));
+                    "error", InventarioService.mensajeSinStock(faltantes)));
         }
         return ResponseEntity.ok(Map.of("ok", true));
-    }
-
-    @PostMapping
-    @Transactional
-    public PedidoDetalle guardar(@RequestBody PedidoDetalle detalle) {
-        PedidoDetalle guardado = repositorio.save(detalle);
-
-        if (guardado.getProducto_id() != null && guardado.getCantidad() != null) {
-            inventarioService.registrarMovimiento(
-                    guardado.getProducto_id(),
-                    "Salida",
-                    guardado.getCantidad(),
-                    "Venta - Pedido #" + guardado.getPedido_id(),
-                    null
-            );
-        }
-
-        return guardado;
     }
 }

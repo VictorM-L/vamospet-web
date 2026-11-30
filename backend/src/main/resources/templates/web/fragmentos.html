@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabeza(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|${titulo} - Vamos Pet|">Vamos Pet</title>
+    <link rel="stylesheet" th:href="@{/vendor/fontawesome/css/all.min.css}">
+    <link rel="stylesheet" th:href="@{/css/fuentes.css}">
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/web.css}">
+    <script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}" defer></script>
+</head>
+<body>
+
+<header class="web-encabezado" th:fragment="encabezado(activa)">
+    <nav class="navbar navbar-expand-lg" aria-label="Páginas públicas">
+        <div class="container">
+            <a class="navbar-brand web-logo" th:href="@{/index.html}">
+                <i class="fa-solid fa-paw" aria-hidden="true"></i>
+                <span>Vamos Pet <small>Clínica Veterinaria</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-web"
+                    aria-controls="menu-web" aria-expanded="false" aria-label="Abrir el menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-web">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/web/servicios}" th:classappend="${activa == 'servicios'} ? 'active'" th:attr="aria-current=${activa == 'servicios'} ? 'page'">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/web/blog}" th:classappend="${activa == 'blog'} ? 'active'" th:attr="aria-current=${activa == 'blog'} ? 'page'">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/web/contacto}" th:classappend="${activa == 'contacto'} ? 'active'" th:attr="aria-current=${activa == 'contacto'} ? 'page'">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/web/verificar}" th:classappend="${activa == 'verificar'} ? 'active'" th:attr="aria-current=${activa == 'verificar'} ? 'page'">Verificar comprobante</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/index.html}">Volver al sitio</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<footer class="web-pie" th:fragment="pie">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <p class="web-pie-marca mb-2"><i class="fa-solid fa-paw" aria-hidden="true"></i> Vamos Pet</p>
+                <p class="web-pie-texto mb-0">Atención veterinaria integral para tu engreído.</p>
+            </div>
+            <div class="col-12 col-md-6">
+                <ul class="list-unstyled web-pie-datos mb-0">
+                    <li th:unless="${#strings.isEmpty(clinica.direccion)}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span th:text="${clinica.direccion}"></span></li>
+                    <li th:unless="${#strings.isEmpty(clinica.correo)}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a th:href="|mailto:${clinica.correo}|" th:text="${clinica.correo}"></a></li>
+                    <li th:unless="${#strings.isEmpty(clinica.telefono)}"><i class="fa-solid fa-phone" aria-hidden="true"></i> <a th:href="|tel:${clinica.telefono}|" th:text="${clinica.telefono}"></a></li>
+                    <li th:unless="${#strings.isEmpty(clinica.horario_atencion)}"><i class="fa-solid fa-clock" aria-hidden="true"></i> <span th:text="${clinica.horario_atencion}"></span></li>
+                </ul>
+            </div>
+        </div>
+        <p class="web-pie-derechos">&copy; 2026 Vamos Pet Clínica Veterinaria. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>

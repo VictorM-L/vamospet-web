@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{web/fragmentos :: cabeza('Verificar comprobante')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{web/fragmentos :: encabezado('verificar')}"></header>
+
+<main class="container web-contenido flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <h1 class="mb-2">Verificar comprobante</h1>
+            <p class="lead web-intro mb-4">Escribe el código impreso debajo del QR de tu boleta o factura para comprobar que la emitió Vamos Pet.</p>
+
+            <form class="card card-body web-tarjeta p-4" th:action="@{/web/verificar}" method="get">
+                <label class="form-label" for="codigo">Código de verificación</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="codigo" name="codigo" th:value="${codigo}" maxlength="64" autocomplete="off">
+                    <button type="submit" class="btn btn-success">Verificar</button>
+                </div>
+            </form>
+
+            <section th:if="${consultado}" class="mt-4" aria-live="polite">
+                <div th:if="${autentico}" class="card web-tarjeta web-tarjeta-valida">
+                    <div class="card-body p-4">
+                        <div class="alert alert-success d-flex align-items-center gap-2" role="status">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <strong>Comprobante auténtico</strong>
+                        </div>
+                        <dl class="row web-datos mb-0">
+                            <dt class="col-12 col-md-4">Emisor</dt><dd class="col-12 col-md-8" th:text="${comprobante.emisor}"></dd>
+                            <dt class="col-12 col-md-4">Tipo</dt><dd class="col-12 col-md-8"><span class="badge text-bg-success" th:text="${comprobante.tipo}"></span></dd>
+                            <dt class="col-12 col-md-4">Número</dt><dd class="col-12 col-md-8" th:text="${comprobante.numero}"></dd>
+                            <dt class="col-12 col-md-4">Monto</dt>
+                            <dd class="col-12 col-md-8" th:if="${comprobante.monto != null}" th:text="|S/ ${#numbers.formatDecimal(comprobante.monto, 1, 'COMMA', 2, 'POINT')}|"></dd>
+                            <dd class="col-12 col-md-8" th:unless="${comprobante.monto != null}">No registrado</dd>
+                            <dt class="col-12 col-md-4">Fecha de pago</dt>
+                            <dd class="col-12 col-md-8" th:if="${comprobante.fecha != null}" th:text="${#temporals.format(comprobante.fecha, 'dd/MM/yyyy HH:mm')}"></dd>
+                            <dd class="col-12 col-md-8" th:unless="${comprobante.fecha != null}">No registrada</dd>
+                        </dl>
+                    </div>
+                </div>
+                <div th:unless="${autentico}" class="alert alert-danger" role="alert">
+                    <h2 class="h5 alert-heading"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> No encontramos este comprobante</h2>
+                    <p class="mb-0">El código <strong th:text="${codigo}"></strong> no corresponde a ningún comprobante emitido por Vamos Pet. Revisa que lo hayas escrito completo o escríbenos desde <a class="alert-link" th:href="@{/web/contacto}">contacto</a>.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{web/fragmentos :: pie}"></footer>
+</body>
+</html>
