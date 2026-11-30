@@ -1461,7 +1461,7 @@ function abrirModalPago(opciones) {
                 <p style="font-size:11px; color:var(--text-muted);">Solo guardamos los últimos 4 dígitos. Te enviaremos el comprobante a este correo.</p>
             </div>
             <div id="pg-yape" style="display:none; text-align:center;">
-                <img src="img/yape-qr.png" alt="QR de Yape" style="width:200px; height:200px; object-fit:contain; border:1px solid #E5E7EB; border-radius:12px; margin-bottom:10px;">
+                <img src="img/yape-qr.jpg" alt="QR de Yape" style="width:200px; height:200px; object-fit:contain; border:1px solid #E5E7EB; border-radius:12px; margin-bottom:10px;">
                 <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Escanea el QR, paga S/ ${Number(opciones.monto).toFixed(2)} y escribe el número de operación.</p>
                 <div class="input-group" style="text-align:left;"><label>Número de operación *</label><input type="text" id="pg-operacion" maxlength="20" placeholder="Ej. 12345678"></div>
                 <p style="font-size:11px; color:var(--text-muted);">${personal ? 'El pago se registra de inmediato.' : 'Nuestro equipo confirmará tu pago y recibirás el comprobante.'}</p>

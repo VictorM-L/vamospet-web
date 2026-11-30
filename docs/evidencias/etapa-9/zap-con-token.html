@@ -1,0 +1,5040 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>zap-con-token</title>
+<style type="text/css">
+body {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #000;
+	font-size: 13px;
+}
+
+h1 {
+	text-align: center;
+	font-weight: bold;
+	font-size: 32px
+}
+
+h3 {
+	font-size: 16px;
+}
+
+table {
+	border: none;
+	font-size: 13px;
+}
+
+td, th {
+	padding: 3px 4px;
+	word-break: break-word;
+}
+
+th {
+	font-weight: bold;
+	background-color: #666666;
+}
+
+td {
+	background-color: #e8e8e8;
+}
+
+.spacer {
+	margin: 10px;
+}
+
+.spacer-lg {
+	margin: 40px;
+}
+
+.indent1 {
+	padding: 4px 20px;
+}
+
+.indent2 {
+	padding: 4px 40px;
+}
+
+.risk-3 {
+	background-color: red;
+	color: #FFF;
+}
+
+.risk-2 {
+	background-color: orange;
+	color: #FFF;
+}
+
+.risk-1 {
+	background-color: yellow;
+	color: #000;
+}
+
+.risk-0 {
+	background-color: blue;
+	color: #FFF;
+}
+
+.risk--1 {
+	background-color: green;
+	color: #FFF;
+}
+
+.summary {
+	width: 45%;
+}
+
+.summary th {
+	color: #FFF;
+}
+
+.summary100 {
+	width: 100%;
+}
+
+.summary80 {
+	width: 80%;
+}
+
+.tdconstrainer {
+	width: 9.1%;
+	padding: 0
+}
+
+.alerts {
+	width: 75%;
+}
+
+.alerts th {
+	color: #FFF;
+}
+
+.results {
+	width: 100%;
+}
+
+.results th {
+	text-align: left;
+}
+
+.left-header {
+	display: inline-block;
+}
+
+.pass {
+	background: green;
+	color: white
+}
+
+.pass::before {
+	content: '\2714';
+	color: white
+}
+
+.fail {
+	background: red;
+	color: white
+}
+
+.fail::before {
+	content: '\2716';
+	color: white
+}
+
+.alert-3b::before {
+	content: '\2691';
+	color: red
+}
+
+.alert-2b::before {
+	content: '\2691 ';
+	color: orange
+}
+
+.alert-1b::before {
+	content: '\2691';
+	color: yellow
+}
+
+.alert-0b::before {
+	content: '\2691';
+	color: blue
+}
+
+.alert-3a::after {
+	content: '\2691';
+	color: red
+}
+
+.alert-2a::after {
+	content: '\2691 ';
+	color: orange
+}
+
+.alert-1a::after {
+	content: '\2691';
+	color: yellow
+}
+
+.alert-0a::after {
+	content: '\2691';
+	color: blue
+}
+
+.lm2 {
+	margin-left: 2em;
+}
+
+.smallnote {
+	font-size: 0.75em
+}
+
+.alwayswhite {
+	color: white
+}
+
+.script-diagnostic-screenshot {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+</style>
+</head>
+<body>
+	<h1>
+		<!-- The ZAP by Checkmark Logo -->
+		<img
+			src="data:image/png;base64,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"
+			alt="" />
+		zap-con-token
+	</h1>
+	<p />
+	
+
+	<h2>
+		
+		
+		Sitios: https://maps.gstatic.com https://maps.googleapis.com https://www.google.com https://editor.svc.cloud.microsoft https://edge-consumer-static.azureedge.net http://localhost:8080
+	</h2>
+
+	<h3>
+		Generado a lun, 30 nov 2026 00:10:56
+	</h3>
+
+	<h3>
+		ZAP VersiÃ³n: 2.17.0
+	</h3>
+
+	<h4>
+		ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+	</h4>
+
+	
+		<h3 class="left-header">Sumario de Alertas</h3>
+		<table class="summary">
+			<tr>
+				<th width="45%"
+					height="24">Nivel de riesgo</th>
+				<th width="55%"
+					align="center">NÃºmero de Alertas</th>
+			</tr>
+			<tr>
+				<td class="risk-3">
+					<div>Alto</div>
+				</td>
+				<td align="center">
+					<div>0</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-2">
+					<div>Medio</div>
+				</td>
+				<td align="center">
+					<div>9</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-1">
+					<div>Bajo</div>
+				</td>
+				<td align="center">
+					<div>7</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-0">
+					<div>Informativo</div>
+				</td>
+				<td align="center">
+					<div>4</div>
+				</td>
+			</tr>
+			
+		</table>
+		<div class="spacer-lg"></div>
+	
+	
+	
+		<h3 class="left-header">Insights</h3>
+		
+		<table class="summary100">
+			<tr>
+				<th height="24">Level</th>
+				<th>RazÃ³n</th>
+				<th>Site</th>
+				<th>DescripciÃ³n</th>
+				<th>Statistic</th>
+			</tr>
+			
+				<tr>
+				<td class="risk-2">
+					<div>Medio</div>
+				</td>
+				<td>
+					<div>Exceeded Low</div>
+				</td>
+				<td>
+					<div></div>
+				</td>
+				<td>
+					<div>Percentage of memory used</div>
+				</td>
+				<td align="center">
+					<div>85   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-2">
+					<div>Medio</div>
+				</td>
+				<td>
+					<div>Exceeded High</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 4xx</div>
+				</td>
+				<td align="center">
+					<div>89 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-1">
+					<div>Bajo</div>
+				</td>
+				<td>
+					<div>Advertencia</div>
+				</td>
+				<td>
+					<div></div>
+				</td>
+				<td>
+					<div>ZAP warnings logged - see the zap.log file for details</div>
+				</td>
+				<td align="center">
+					<div>1   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>10 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/json</div>
+				</td>
+				<td align="center">
+					<div>36 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/pdf</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type font/woff2</div>
+				</td>
+				<td align="center">
+					<div>9 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/jpeg</div>
+				</td>
+				<td align="center">
+					<div>18 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/svg+xml</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/css</div>
+				</td>
+				<td align="center">
+					<div>2 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/html</div>
+				</td>
+				<td align="center">
+					<div>29 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/javascript</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>99 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method POST</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>103   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://edge-consumer-static.azureedge.net</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://edge-consumer-static.azureedge.net</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/json</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://edge-consumer-static.azureedge.net</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://edge-consumer-static.azureedge.net</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>1   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://edge-consumer-static.azureedge.net</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://editor.svc.cloud.microsoft</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://editor.svc.cloud.microsoft</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/json</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://editor.svc.cloud.microsoft</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method POST</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://editor.svc.cloud.microsoft</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>1   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://editor.svc.cloud.microsoft</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/javascript</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.googleapis.com</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>1   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/javascript</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.gstatic.com</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>1   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://maps.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://www.google.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>50 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://www.google.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 3xx</div>
+				</td>
+				<td align="center">
+					<div>50 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://www.google.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/html</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://www.google.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://www.google.com</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>2   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>InformaciÃ³n</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://www.google.com</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+		</table>
+		<div class="spacer-lg"></div>
+	
+
+	
+
+	
+		
+			<h3>Summary of Sequences</h3>
+			<p class="smallnote">For each step: result (Pass/Fail) - risk (of highest alert(s) for the step, if any).</p>
+
+			
+				</table>
+			
+		
+	</th:block>
+
+	
+		<h3>Alertas</h3>
+		<table class="alerts">
+			<tr>
+				<th width="60%" height="24">Nombre</th>
+				<th width="20%"
+					align="center">Nivel de riesgo</th>
+				<th width="20%"
+					align="center">NÃºmero de Instancias</th>
+			</tr>
+			<tr>
+				<td><a href="#10055">CSP: Directiva Wildcard</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10055">CSP: Failure to Define Directive with No Fallback</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10055">CSP: script-src unsafe-eval</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10055">CSP: script-src unsafe-inline</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#10055">CSP: style-src unsafe-inline</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#10098">ConfiguraciÃ³n Incorrecta Cross-Domain</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#120002">DivulgaciÃ³n de informaciÃ³n - JWT en el navegador localStorage</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#90003">Falta atributo de integridad de recursos secundarios</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">4</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10020">Falta de cabecera Anti-Clickjacking</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10055">CSP: Avisos</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10096">DivulgaciÃ³n de Marcas de Tiempo - Unix</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#120001">DivulgaciÃ³n de informaciÃ³n - InformaciÃ³n en el navegador localStorage</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10036">El servidor filtra informaciÃ³n de versiÃ³n a travÃ©s del campo &quot;Server&quot; del encabezado de respuesta HTTP</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">4</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10021">Falta encabezado X-Content-Type-Options</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10017">InclusiÃ³n de archivos fuente JavaScript entre dominios</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10035">Strict-Transport-Security Header No Establecido</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">4</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10109">AplicaciÃ³n Web Moderna</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#120000">DivulgaciÃ³n de informaciÃ³n - InformaciÃ³n en el navegador localStorage</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				
+				<td align="center">6</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10015">Reexaminar las Directivas de Control de CachÃ©</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10112">Respuesta de GestiÃ³n de SesiÃ³n Identificada</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+		</table>
+		<div class="spacer-lg"></div>
+	
+
+	
+		<h3>Detalles de la Alerta</h3>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10055"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">CSP: Directiva Wildcard</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Content Security Policy (CSP) es una capa de seguridad aÃ±adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecciÃ³n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraciÃ³n de sitios o la distribuciÃ³n de malware. CSP proporciona un conjunto de cabeceras HTTP estÃ¡ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deberÃ­an poder cargar en esa pÃ¡gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, imÃ¡genes y objetos incrustables como applets Java, ActiveX y archivos de audio y vÃ­deo.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-QUTEGBUyQyjW9Y6PI9xB5A&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Las siguientes directivas permiten fuentes comodÃ­n (o ancestros), no estÃ¡n definidas, o estÃ¡n definidas de forma demasiado amplia:</div>
+							<br />
+						
+							<div>style-src, img-src, connect-src, frame-src, font-src, media-src, manifest-src, worker-src</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-uyDhyLZURsUkgGzrtqFIkA&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Las siguientes directivas permiten fuentes comodÃ­n (o ancestros), no estÃ¡n definidas, o estÃ¡n definidas de forma demasiado amplia:</div>
+							<br />
+						
+							<div>style-src, img-src, connect-src, frame-src, font-src, media-src, manifest-src, worker-src</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciÃ³n, balanceador de carga, etc. estÃ¡ configurado apropiadamente para establecer la cabecera de PolÃ­tica de Seguridad de Contenido.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a>
+							<br />
+						
+							<a href="https://caniuse.com/#search=content+security+policy">https://caniuse.com/#search=content+security+policy</a>
+							<br />
+						
+							<a href="https://content-security-policy.com/">https://content-security-policy.com/</a>
+							<br />
+						
+							<a href="https://github.com/HtmlUnit/htmlunit-csp">https://github.com/HtmlUnit/htmlunit-csp</a>
+							<br />
+						
+							<a href="https://web.dev/articles/csp#resource-options">https://web.dev/articles/csp#resource-options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10055/">10055</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10055"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">CSP: Failure to Define Directive with No Fallback</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>The Content Security Policy fails to define one of the directives that has no fallback. Missing/excluding them is the same as allowing anything.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-QUTEGBUyQyjW9Y6PI9xB5A&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>The directive(s): frame-ancestors, form-action is/are among the directives that do not fallback to default-src.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-uyDhyLZURsUkgGzrtqFIkA&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>The directive(s): frame-ancestors, form-action is/are among the directives that do not fallback to default-src.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciÃ³n, balanceador de carga, etc. estÃ¡ configurado apropiadamente para establecer la cabecera de PolÃ­tica de Seguridad de Contenido.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a>
+							<br />
+						
+							<a href="https://caniuse.com/#search=content+security+policy">https://caniuse.com/#search=content+security+policy</a>
+							<br />
+						
+							<a href="https://content-security-policy.com/">https://content-security-policy.com/</a>
+							<br />
+						
+							<a href="https://github.com/HtmlUnit/htmlunit-csp">https://github.com/HtmlUnit/htmlunit-csp</a>
+							<br />
+						
+							<a href="https://web.dev/articles/csp#resource-options">https://web.dev/articles/csp#resource-options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10055/">10055</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10055"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">CSP: script-src unsafe-eval</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Content Security Policy (CSP) es una capa de seguridad aÃ±adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecciÃ³n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraciÃ³n de sitios o la distribuciÃ³n de malware. CSP proporciona un conjunto de cabeceras HTTP estÃ¡ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deberÃ­an poder cargar en esa pÃ¡gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, imÃ¡genes y objetos incrustables como applets Java, ActiveX y archivos de audio y vÃ­deo.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-QUTEGBUyQyjW9Y6PI9xB5A&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>script-src incluye unsafe-eval.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-uyDhyLZURsUkgGzrtqFIkA&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>script-src incluye unsafe-eval.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciÃ³n, balanceador de carga, etc. estÃ¡ configurado apropiadamente para establecer la cabecera de PolÃ­tica de Seguridad de Contenido.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a>
+							<br />
+						
+							<a href="https://caniuse.com/#search=content+security+policy">https://caniuse.com/#search=content+security+policy</a>
+							<br />
+						
+							<a href="https://content-security-policy.com/">https://content-security-policy.com/</a>
+							<br />
+						
+							<a href="https://github.com/HtmlUnit/htmlunit-csp">https://github.com/HtmlUnit/htmlunit-csp</a>
+							<br />
+						
+							<a href="https://web.dev/articles/csp#resource-options">https://web.dev/articles/csp#resource-options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10055/">10055</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10055"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">CSP: script-src unsafe-inline</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Content Security Policy (CSP) es una capa de seguridad aÃ±adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecciÃ³n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraciÃ³n de sitios o la distribuciÃ³n de malware. CSP proporciona un conjunto de cabeceras HTTP estÃ¡ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deberÃ­an poder cargar en esa pÃ¡gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, imÃ¡genes y objetos incrustables como applets Java, ActiveX y archivos de audio y vÃ­deo.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>script-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/VistaAdmin/citas.html">http://localhost:8080/vistas/VistaAdmin/citas.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/VistaAdmin/citas.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>script-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html">http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>script-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/home.html">http://localhost:8080/vistas/home.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/home.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>script-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/login.html">http://localhost:8080/vistas/login.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/login.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>script-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciÃ³n, balanceador de carga, etc. estÃ¡ configurado apropiadamente para establecer la cabecera de PolÃ­tica de Seguridad de Contenido.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a>
+							<br />
+						
+							<a href="https://caniuse.com/#search=content+security+policy">https://caniuse.com/#search=content+security+policy</a>
+							<br />
+						
+							<a href="https://content-security-policy.com/">https://content-security-policy.com/</a>
+							<br />
+						
+							<a href="https://github.com/HtmlUnit/htmlunit-csp">https://github.com/HtmlUnit/htmlunit-csp</a>
+							<br />
+						
+							<a href="https://web.dev/articles/csp#resource-options">https://web.dev/articles/csp#resource-options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10055/">10055</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10055"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">CSP: style-src unsafe-inline</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Content Security Policy (CSP) es una capa de seguridad aÃ±adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecciÃ³n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraciÃ³n de sitios o la distribuciÃ³n de malware. CSP proporciona un conjunto de cabeceras HTTP estÃ¡ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deberÃ­an poder cargar en esa pÃ¡gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, imÃ¡genes y objetos incrustables como applets Java, ActiveX y archivos de audio y vÃ­deo.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>style-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/VistaAdmin/citas.html">http://localhost:8080/vistas/VistaAdmin/citas.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/VistaAdmin/citas.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>style-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html">http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>style-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/home.html">http://localhost:8080/vistas/home.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/home.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>style-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/login.html">http://localhost:8080/vistas/login.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/login.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; font-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; frame-src https://www.google.com; connect-src &#39;self&#39;; object-src &#39;none&#39;; form-action &#39;self&#39;; frame-ancestors &#39;self&#39;; base-uri &#39;self&#39;;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>style-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-QUTEGBUyQyjW9Y6PI9xB5A&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>style-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-uyDhyLZURsUkgGzrtqFIkA&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>style-src incluye unsafe-inline.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciÃ³n, balanceador de carga, etc. estÃ¡ configurado apropiadamente para establecer la cabecera de PolÃ­tica de Seguridad de Contenido.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a>
+							<br />
+						
+							<a href="https://caniuse.com/#search=content+security+policy">https://caniuse.com/#search=content+security+policy</a>
+							<br />
+						
+							<a href="https://content-security-policy.com/">https://content-security-policy.com/</a>
+							<br />
+						
+							<a href="https://github.com/HtmlUnit/htmlunit-csp">https://github.com/HtmlUnit/htmlunit-csp</a>
+							<br />
+						
+							<a href="https://web.dev/articles/csp#resource-options">https://web.dev/articles/csp#resource-options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10055/">10055</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10098"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">ConfiguraciÃ³n Incorrecta Cross-Domain</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>La carga de datos del navegador web puede ser posible, debido a una mala configuraciÃ³n de Cross Origin Resource Sharing (CORS) en el servidor web.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://edge-consumer-static.azureedge.net/mouse-gesture/config.json">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>La configuraciÃ³n incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuraciÃ³n errÃ³nea podrÃ­a ser utilizada por un atacante para acceder a datos que estÃ¡n disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que los datos confidenciales no estÃ©n disponibles de forma no autenticada (por ejemplo, mediante listas blancas de direcciones IP).</div>
+							<br />
+						
+							<div>Configure el encabezado HTTP &quot;Access-Control-Allow-Origin&quot; a un conjunto mÃ¡s restrictivo de dominios, o elimine todos los encabezados CORS por completo, para permitir que el navegador web aplique la PolÃ­tica del Mismo Origen (SOP) de una manera mÃ¡s restrictiva.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://vulncat.fortify.com/en/detail?category=HTML5&amp;subcategory=Overly%20Permissive%20CORS%20Policy">https://vulncat.fortify.com/en/detail?category=HTML5&amp;subcategory=Overly%20Permissive%20CORS%20Policy</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/264.html">264</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">14</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10098/">10098</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="120002"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">DivulgaciÃ³n de informaciÃ³n - JWT en el navegador localStorage</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>JWT se almacenÃ³ en localStorage del navegador.</div>
+							<br />
+						
+							<div>Esto es peligroso porque los datos almacenados en localStorage no caducan. .</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">vamospetToken</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se ha establecido el siguiente JWT:</div>
+							<br />
+						
+							<div>Key: vamospetToken</div>
+							<br />
+						
+							<div>Header: {&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}</div>
+							<br />
+						
+							<div>Payload: {&quot;sub&quot;:&quot;52&quot;,&quot;jti&quot;:&quot;56685993-e456-4297-9628-fca55fd73a55&quot;,&quot;iat&quot;:1796014930,&quot;exp&quot;:1796043730,&quot;ini&quot;:1796014930}</div>
+							<br />
+						
+							<div>Signature: e6f0bb7d32d35e8a8aae58b9d9520dbfa2b2af48376006ec8140dd4207c183b0</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta solo se activarÃ¡ una vez por cada key URL.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Se trata de una alerta informativa y no es necesario actuar. </div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.zaproxy.org/blog/2020-09-03-zap-jwt-scanner/">https://www.zaproxy.org/blog/2020-09-03-zap-jwt-scanner/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/922.html">922</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/120002/">120002</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="90003"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Falta atributo de integridad de recursos secundarios</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Falta el atributo de integridad en una etiqueta de script o enlace servida por un servidor externo. La etiqueta de integridad evita que un atacante que haya obtenido acceso a este servidor inyecte un contenido malicioso.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;link rel=&quot;preload&quot; href=&quot;https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/intl/es_ALL/init_embed.js&quot; nonce=&quot;QUTEGBUyQyjW9Y6PI9xB5A&quot; as=&quot;script&quot; /&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;link rel=&quot;preload&quot; href=&quot;https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/intl/es_ALL/init_embed.js&quot; nonce=&quot;uyDhyLZURsUkgGzrtqFIkA&quot; as=&quot;script&quot; /&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script src=&quot;https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;amp;paint_origin=&amp;amp;libraries=geometry,search&amp;amp;v=weekly&amp;amp;loading=async&amp;amp;language=es&amp;amp;experimentation=allowed&amp;amp;callback=onApiLoad&quot; nonce=&quot;QUTEGBUyQyjW9Y6PI9xB5A&quot; async defer&gt;&lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script src=&quot;https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;amp;paint_origin=&amp;amp;libraries=geometry,search&amp;amp;v=weekly&amp;amp;loading=async&amp;amp;language=es&amp;amp;experimentation=allowed&amp;amp;callback=onApiLoad&quot; nonce=&quot;uyDhyLZURsUkgGzrtqFIkA&quot; async defer&gt;&lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">4</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Proporcionar un atributo de integridad vÃ¡lido a la etiqueta.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity">https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/345.html">345</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/90003/">90003</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10020"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Falta de cabecera Anti-Clickjacking</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>La respuesta no protege contra ataques de &quot;ClickJacking&quot;. Debes incluir Content-Security-Policy con la directiva &quot;frame-ancestors&quot; o X-Frame-Options.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">x-frame-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Los navegadores web modernos admiten las cabeceras HTTP Content-Security-Policy y X-Frame-Options. AsegÃºrese de que una de ellas estÃ¡ configurada en todas las pÃ¡ginas web devueltas por su sitio/aplicaciÃ³n.</div>
+							<br />
+						
+							<div>Si espera que la pÃ¡gina estÃ© enmarcada solo por pÃ¡ginas en su servidor (por ejemplo, si forma parte de un FRAMESET), utilice SAMEORIGIN; de lo contrario, si no espera que la pÃ¡gina estÃ© enmarcada, utilice DENY. Alternativamente, considere implementar la directiva &quot;frame-ancestors&quot; de la PolÃ­tica de Seguridad de Contenidos.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/1021.html">1021</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10020/">10020</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10055"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">CSP: Avisos</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Content Security Policy (CSP) es una capa de seguridad aÃ±adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecciÃ³n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraciÃ³n de sitios o la distribuciÃ³n de malware. CSP proporciona un conjunto de cabeceras HTTP estÃ¡ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deberÃ­an poder cargar en esa pÃ¡gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, imÃ¡genes y objetos incrustables como applets Java, ActiveX y archivos de audio y vÃ­deo.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-QUTEGBUyQyjW9Y6PI9xB5A&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Advertencias:</div>
+							<br />
+						
+							<div>The report-uri directive has been deprecated in favor of the new report-to directive</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">Content-Security-Policy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">object-src &#39;none&#39;;base-uri &#39;self&#39;;script-src &#39;nonce-uyDhyLZURsUkgGzrtqFIkA&#39; &#39;strict-dynamic&#39; &#39;report-sample&#39; &#39;unsafe-eval&#39; &#39;unsafe-inline&#39; https: http:;report-uri https://csp.withgoogle.com/csp/geo-maps-api/1</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Advertencias:</div>
+							<br />
+						
+							<div>The report-uri directive has been deprecated in favor of the new report-to directive</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciÃ³n, balanceador de carga, etc. estÃ¡ configurado apropiadamente para establecer la cabecera de PolÃ­tica de Seguridad de Contenido.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.w3.org/TR/CSP/">https://www.w3.org/TR/CSP/</a>
+							<br />
+						
+							<a href="https://caniuse.com/#search=content+security+policy">https://caniuse.com/#search=content+security+policy</a>
+							<br />
+						
+							<a href="https://content-security-policy.com/">https://content-security-policy.com/</a>
+							<br />
+						
+							<a href="https://github.com/HtmlUnit/htmlunit-csp">https://github.com/HtmlUnit/htmlunit-csp</a>
+							<br />
+						
+							<a href="https://web.dev/articles/csp#resource-options">https://web.dev/articles/csp#resource-options</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10055/">10055</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10096"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">DivulgaciÃ³n de Marcas de Tiempo - Unix</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Una marca de tiempo fue revelada por la aplicaciÃ³n/servidor web. - Unix</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad">https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://maps.googleapis.com/maps/api/js (callback,experimentation,key,language,libraries,loading,paint_origin,v)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">1795519925</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>1795519925, que se evalÃºa como: 2026-11-24 06:32:05.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Confirmar que los datos encontrados de informaciÃ³n sobre la marca de tiempo no son sensibles, ni se pueden usar en patrones explotables de divulgaciÃ³n.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://cwe.mitre.org/data/definitions/200.html">https://cwe.mitre.org/data/definitions/200.html</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10096/">10096</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="120001"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">DivulgaciÃ³n de informaciÃ³n - InformaciÃ³n en el navegador localStorage</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Parece que se ha almacenado informaciÃ³n confidencial en el navegador localStorage. Esto puede violar PCI y la mayorÃ­a de las polÃ­ticas de cumplimiento de la organizaciÃ³n.</div>
+							<br />
+						
+							<div>Para mÃ¡s detalles, consulte las pestaÃ±as Cliente - esta informaciÃ³n se estableciÃ³ directamente en el navegador y, por lo tanto, no aparecerÃ¡ necesariamente de esta forma en ningÃºn mensaje HTTP(S).</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">usuarioLogueado</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se establecieron los siguientes datos (key=value) que coinciden con el patrÃ³n de direcciones de correo electrÃ³nico: usuarioLogueado={&quot;activo&quot;:true,&quot;correo&quot;:&quot;admin.prueba@vamospet.test&quot;,&quot;correo_contacto&quot;:null,&quot;direccion&quot;:null,&quot;dni&quot;:&quot;90000101&quot;,&quot;fecha_registro&quot;:&quot;2026-11-17T22:35:05.668274&quot;,&quot;hace_grooming&quot;:false,&quot;id&quot;:52,&quot;nombre&quot;:&quot;Prueba Administrador&quot;,&quot;rol_id&quot;:1,&quot;telefono&quot;:&quot;900000101&quot;}</div>
+							<br />
+						
+							<div>Tenga en cuenta que las alertas sÃ³lo se activarÃ¡n una vez por cada clave de URL.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>No guarde informaciÃ³n sensible en el storage del navegador. </div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/359.html">359</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/120001/">120001</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10036"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">El servidor filtra informaciÃ³n de versiÃ³n a travÃ©s del campo &quot;Server&quot; del encabezado de respuesta HTTP</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>El servidor web/aplicaciÃ³n estÃ¡ filtrando informaciÃ³n de versiÃ³n a travÃ©s de la cabecera de respuesta HTTP &quot;Server&quot;. El acceso a dicha informaciÃ³n puede facilitar a los atacantes la identificaciÃ³n de otras vulnerabilidades a las que estÃ¡ sujeto su servidor web/aplicaciÃ³n.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad">https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://maps.googleapis.com/maps/api/js (callback,experimentation,key,language,libraries,loading,paint_origin,v)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">scaffolding on HTTPServer2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps?q=Calle%20San%20Mart%C3%ADn%20849%2C%20Miraflores%2C%20Lima&amp;output=embed">https://www.google.com/maps?q=Calle%20San%20Mart%C3%ADn%20849%2C%20Miraflores%2C%20Lima&amp;output=embed</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps (output,q)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">scaffolding on HTTPServer2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">scaffolding on HTTPServer2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://editor.svc.cloud.microsoft/NLEditor/TileCheck/V1">https://editor.svc.cloud.microsoft/NLEditor/TileCheck/V1</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://editor.svc.cloud.microsoft/NLEditor/TileCheck/V1 ()({SessionId,AppId,LanguageUxId,Content:[{TileId,RevisionId,TileElements:[{LanguageId,Text,TextUnit}]}],Descriptors:[{Name,Value}..]})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">POST</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Microsoft-HTTPAPI/2.0</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">4</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. estÃ¡ configurado para suprimir la cabecera &quot;Server&quot; o proporcionar detalles genÃ©ricos.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://httpd.apache.org/docs/current/mod/core.html#servertokens">https://httpd.apache.org/docs/current/mod/core.html#servertokens</a>
+							<br />
+						
+							<a href="https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)">https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</a>
+							<br />
+						
+							<a href="https://www.troyhunt.com/shhh-dont-let-your-response-headers/">https://www.troyhunt.com/shhh-dont-let-your-response-headers/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10036/">10036</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10021"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">Falta encabezado X-Content-Type-Options</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>La cabecera Anti-MIME-Sniffing X-Content-Type-Options no se ha establecido en &#39;nosniff&#39;. Esto permite que las versiones anteriores de Internet Explorer y Chrome realicen MIME-sniffing en el cuerpo de la respuesta, lo que puede provocar que el cuerpo dÃ© la respuesta se interprete y se muestre como un tipo de contenido distinto del tipo de contenido declarado. Las versiones actuales (principios de 2014) y heredadas de Firefox utilizarÃ¡n el tipo de contenido declarado (si se establece uno), en lugar de realizar MIME-sniffing.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://edge-consumer-static.azureedge.net/mouse-gesture/config.json">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">x-content-type-options</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Este problema aÃºn se aplica a las pÃ¡ginas de tipo error (401, 403, 500, etc.), ya que esas pÃ¡ginas a menudo se ven afectadas por problemas de inyecciÃ³n, en cuyo caso aÃºn existe la preocupaciÃ³n de que los navegadores husmeen las pÃ¡ginas lejos de su tipo de contenido real.</div>
+							<br />
+						
+							<div>En el umbral Â«AltoÂ» esta regla de anÃ¡lisis no alertarÃ¡ sobre respuestas de error del cliente o servidor.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que la aplicaciÃ³n/servidor web establece el encabezado Content-Type adecuadamente, y que establece el encabezado X-Content-Type-Options a &#39;nosniff&#39; para todas las pÃ¡ginas web.</div>
+							<br />
+						
+							<div>Si es posible, asegÃºrese de que el usuario final utiliza un navegador web moderno y compatible con los estÃ¡ndares que no realiza MIME-sniffing en absoluto, o que puede ser dirigido por la aplicaciÃ³n web/servidor web para que no realice MIME-sniffing.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)">https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</a>
+							<br />
+						
+							<a href="https://owasp.org/www-community/Security_Headers">https://owasp.org/www-community/Security_Headers</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/693.html">693</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10021/">10021</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10017"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">InclusiÃ³n de archivos fuente JavaScript entre dominios</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>La pÃ¡gina incluye uno o mÃ¡s archivos de script de un dominio de terceros.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script src=&quot;https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;amp;paint_origin=&amp;amp;libraries=geometry,search&amp;amp;v=weekly&amp;amp;loading=async&amp;amp;language=es&amp;amp;experimentation=allowed&amp;amp;callback=onApiLoad&quot; nonce=&quot;QUTEGBUyQyjW9Y6PI9xB5A&quot; async defer&gt;&lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script src=&quot;https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;amp;paint_origin=&amp;amp;libraries=geometry,search&amp;amp;v=weekly&amp;amp;loading=async&amp;amp;language=es&amp;amp;experimentation=allowed&amp;amp;callback=onApiLoad&quot; nonce=&quot;uyDhyLZURsUkgGzrtqFIkA&quot; async defer&gt;&lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que los archivos fuente JavaScript se cargan solo desde fuentes de confianza, y que las fuentes no pueden ser controladas por los usuarios finales de la aplicaciÃ³n.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/829.html">829</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10017/">10017</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10035"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">Strict-Transport-Security Header No Establecido</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>HTTP Strict Transport Security (HSTS) es un mecanismo de polÃ­tica de seguridad web mediante el cual un servidor web declara que los agentes de usuario conformes (como un navegador web) deben interactuar con Ã©l utilizando Ãºnicamente conexiones HTTPS seguras (es decir, HTTP superpuesto a TLS/SSL). HSTS es un protocolo de seguimiento de estÃ¡ndares del IETF y se especifica en RFC 6797.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://edge-consumer-static.azureedge.net/mouse-gesture/config.json">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad">https://maps.googleapis.com/maps/api/js?key=[API-KEY-REDACTADA]&amp;paint_origin=&amp;libraries=geometry,search&amp;v=weekly&amp;loading=async&amp;language=es&amp;experimentation=allowed&amp;callback=onApiLoad</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://maps.googleapis.com/maps/api/js (callback,experimentation,key,language,libraries,loading,paint_origin,v)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/intl/es_ALL/init_embed.js">https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/intl/es_ALL/init_embed.js</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/intl/es_ALL/init_embed.js</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">4</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>AsegÃºrese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. estÃ¡ configurado para aplicar Strict-Transport-Security.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html</a>
+							<br />
+						
+							<a href="https://owasp.org/www-community/Security_Headers">https://owasp.org/www-community/Security_Headers</a>
+							<br />
+						
+							<a href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security</a>
+							<br />
+						
+							<a href="https://caniuse.com/stricttransportsecurity">https://caniuse.com/stricttransportsecurity</a>
+							<br />
+						
+							<a href="https://datatracker.ietf.org/doc/html/rfc6797">https://datatracker.ietf.org/doc/html/rfc6797</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/319.html">319</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10035/">10035</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10109"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">AplicaciÃ³n Web Moderna</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;a href=&quot;#&quot; onclick=&quot;cargarVista(&#39;home&#39;)&quot; style=&quot;color: var(--primary-green); font-weight: bold; text-decoration: none; border-bottom: 2px solid var(--primary-green);&quot;&gt;Inicio&lt;/a&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han encontrado enlaces que no tienen atributos href tradicionales, lo que indica que se trata de una aplicaciÃ³n web moderna.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/VistaAdmin/citas.html">http://localhost:8080/vistas/VistaAdmin/citas.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/VistaAdmin/citas.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script&gt;
+(function () {
+    let __citasTodas = [], __mascotasTodas = [], __usuariosTodos = [], __serviciosTodos = [];
+
+    function pintarCitasAdmin(lista) {
+        const cuerpo = document.getElementById(&#39;citas-admin-body&#39;);
+        if (lista.length === 0) {
+            cuerpo.innerHTML = `&lt;tr&gt;&lt;td colspan=&quot;5&quot; style=&quot;text-align:center; color: var(--text-muted); padding: 20px;&quot;&gt;No hay citas que coincidan con el filtro.&lt;/td&gt;&lt;/tr&gt;`;
+            return;
+        }
+
+        cuerpo.innerHTML = lista.map(c =&gt; {
+            const mascota = __mascotasTodas.find(m =&gt; m.id === c.mascota_id);
+            const cliente = mascota ? __usuariosTodos.find(u =&gt; u.id === mascota.usuario_id) : null;
+            const servicio = __serviciosTodos.find(s =&gt; s.id === c.servicio_id);
+            const fecha = c.fecha_hora ? new Date(c.fecha_hora).toLocaleString(&#39;es-PE&#39;, { day: &#39;2-digit&#39;, month: &#39;short&#39;, hour: &#39;2-digit&#39;, minute: &#39;2-digit&#39; }) : &#39;â€”&#39;;
+            const claseEstado = claseEstadoCita(c.estado);
+            const esCirugia = !!servicio &amp;&amp; String(servicio.nombre || &#39;&#39;).normalize(&#39;NFD&#39;).replace(/[\u0300-\u036f]/g, &#39;&#39;).toLowerCase().includes(&#39;cirugia&#39;);
+
+            const rol = __yo().rol_id;
+            const esVet = rol === 3, esAux = rol === 4;
+            const miCita = esVet &amp;&amp; c.veterinario_id === __yo().id;
+            const boton = (color, icono, titulo, accion) =&gt; `&lt;button style=&quot;background:none; border:none; color:${color}; cursor:pointer; font-size:16px; margin-right: 10px;&quot; onclick=&quot;${accion}&quot; title=&quot;${titulo}&quot; aria-label=&quot;${titulo}&quot;&gt;&lt;i class=&quot;fa-solid ${icono}&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+            let acciones = &#39;&#39;;
+            if (miCita &amp;&amp; c.estado === &#39;Pendiente&#39;) {
+                acciones += boton(&#39;var(--primary-green)&#39;, &#39;fa-check-double&#39;, &#39;Confirmar cita&#39;, `confirmarCitaVet(${c.id})`);
+                acciones += boton(&#39;#D97706&#39;, &#39;fa-hand&#39;, &#39;No puedo atender&#39;, `noPuedoAtender(${c.id})`);
+            }
+            if (miCita &amp;&amp; c.estado === &#39;Confirmada&#39;) {
+                if (servicio &amp;&amp; /virtual/i.test(servicio.nombre)) acciones += boton(&#39;var(--primary-green)&#39;, &#39;fa-video&#39;, c.enlace_videollamada ? &#39;Cambiar enlace de videollamada&#39; : &#39;Enviar enlace de videollamada&#39;, `enviarEnlaceVideollamada(${c.id}, &#39;${__escC(c.enlace_videollamada || &#39;&#39;)}&#39;)`);
+                if (esCirugia) acciones += boton(&#39;var(--primary-green)&#39;, &#39;fa-table-columns&#39;, &#39;Es una cirugÃ­a: se atiende desde el tablero de cirugÃ­as&#39;, `cargarVista(&#39;VistaAdmin/examenes&#39;)`);
+                else acciones += boton(&#39;var(--primary-green)&#39;, &#39;fa-check&#39;, &#39;Registrar atenciÃ³n (marcar como atendida)&#39;, `abrirAtender(${c.id})`);
+                acciones += boton(&#39;#D97706&#39;, &#39;fa-hand&#39;, &#39;No puedo atender&#39;, `noPuedoAtender(${c.id})`);
+            }
+            if (miCita &amp;&amp; c.estado === &#39;En curso&#39;) {
+                acciones += boton(&#39;var(--primary-green)&#39;, &#39;fa-table-columns&#39;, &#39;CirugÃ­a en curso: continÃºa en el tablero de cirugÃ­as&#39;, `cargarVista(&#39;VistaAdmin/examenes&#39;)`);
+            }
+            if (esAux) {
+                if (c.estado === &#39;Pendiente&#39;) acciones += boton(&#39;#6B7280&#39;, &#39;fa-ban&#39;, &#39;Rechazar cita&#39;, `rechazarCita(${c.id})`);
+                if (c.estado === &#39;Confirmada&#39;) acciones += boton(&#39;#D97706&#39;, &#39;fa-user-clock&#39;, &#39;Marcar como No asistiÃ³&#39;, `cambiarEstadoCitaAdmin(${c.id}, &#39;No asistiÃ³&#39;)`);
+                if (c.estado === &#39;Por reasignar&#39;) acciones += boton(&#39;var(--primary-green)&#39;, &#39;fa-shuffle&#39;, &#39;Reasignar a otro veterinario&#39;, `abrirReasignar(${c.id})`);
+                if (c.cancelacion_solicitada) {
+                    acciones += boton(&#39;#B42318&#39;, &#39;fa-calendar-xmark&#39;, &#39;Aprobar solicitud de cancelaciÃ³n&#39;, `resolverSolicitudCancelacion(${c.id}, true)`);
+                    acciones += boton(&#39;var(--primary-green)&#39;, &#39;fa-calendar-check&#39;, &#39;Mantener la cita&#39;, `resolverSolicitudCancelacion(${c.id}, false)`);
+                } else if ([&#39;Pendiente&#39;, &#39;Confirmada&#39;, &#39;Por reasignar&#39;].includes(c.estado)) {
+                    acciones += boton(&#39;#EF4444&#39;, &#39;fa-xmark&#39;, &#39;Cancelar cita&#39;, `cambiarEstadoCitaAdmin(${c.id}, &#39;Cancelada&#39;)`);
+                }
+            }
+            if (!acciones) acciones = `&lt;span style=&quot;color: var(--text-muted); font-size: 12px;&quot;&gt;Sin acciones para tu rol&lt;/span&gt;`;
+            const notas = (c.motivo_estado &amp;&amp; [&#39;Por reasignar&#39;, &#39;Rechazada&#39;, &#39;Cancelada&#39;].includes(c.estado) ? `&lt;span class=&quot;motivo-cita&quot;&gt;${__escC(c.motivo_estado)}&lt;/span&gt;` : &#39;&#39;)
+                + (c.cancelacion_solicitada ? `&lt;span class=&quot;etiqueta-solicitud&quot;&gt;&lt;i class=&quot;fa-solid fa-bell&quot;&gt;&lt;/i&gt; Pide cancelar: ${__escC(c.motivo_solicitud || &#39;&#39;)}&lt;/span&gt;` : &#39;&#39;);
+            const veterinario = __usuariosTodos.find(u =&gt; u.id === c.veterinario_id);
+
+            return `
+                &lt;tr&gt;
+                    &lt;td&gt;${fecha}&lt;/td&gt;
+                    &lt;td&gt;&lt;strong&gt;${mascota ? __escC(mascota.nombre) : &#39;N/D&#39;}&lt;/strong&gt;&lt;br&gt;&lt;span style=&quot;color: var(--text-muted); font-size: 12px;&quot;&gt;${cliente ? __escC(cliente.nombre) : &#39;N/D&#39;}&lt;/span&gt;&lt;/td&gt;
+                    &lt;td&gt;${servicio ? __escC(servicio.nombre) : &#39;N/D&#39;}&lt;/td&gt;
+                    &lt;td&gt;&lt;span class=&quot;status-badge ${claseEstado}&quot;&gt;${__escC(c.estado)}&lt;/span&gt;${veterinario ? `&lt;span class=&quot;motivo-cita&quot;&gt;${__escC(veterinario.nombre)}&lt;/span&gt;` : &#39;&#39;}${notas}&lt;/td&gt;
+                    &lt;td&gt;${acciones}&lt;button style=&quot;background:none; border:none; color:var(--primary-green); cursor:pointer; font-size:16px; margin-left:10px;&quot; onclick=&quot;abrirCostosCita(${c.id})&quot; title=&quot;Costos de la cita&quot;&gt;&lt;i class=&quot;fa-solid fa-coins&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/td&gt;
+                &lt;/tr&gt;
+            `;
+        }).join(&#39;&#39;);
+    }
+
+    let __citaAtenderId = null;
+    window.abrirAtender = function (id) {
+        const c = __citasTodas.find(x =&gt; x.id === id);
+        const m = c ? __mascotasTodas.find(x =&gt; x.id === c.mascota_id) : null;
+        __citaAtenderId = id;
+        document.getElementById(&#39;form-atender&#39;).reset();
+        document.getElementById(&#39;atender-vacuna-bloque&#39;).style.display = &#39;none&#39;;
+        document.getElementById(&#39;atender-num&#39;).innerText = &#39;#&#39; + id;
+        document.getElementById(&#39;atender-resumen&#39;).innerText = m ? &#39;Mascota: &#39; + m.nombre + &#39; (&#39; + (m.especie || &#39;&#39;) + &#39;)&#39; : &#39;&#39;;
+        document.getElementById(&#39;modal-atender&#39;).style.display = &#39;flex&#39;;
+    };
+    document.getElementById(&#39;atender-con-vacuna&#39;).addEventListener(&#39;change&#39;, e =&gt; {
+        document.getElementById(&#39;atender-vacuna-bloque&#39;).style.display = e.target.checked ? &#39;block&#39; : &#39;none&#39;;
+    });
+    document.getElementById(&#39;form-atender&#39;).addEventListener(&#39;submit&#39;, async (e) =&gt; {
+        e.preventDefault();
+        const conVacuna = document.getElementById(&#39;atender-con-vacuna&#39;).checked;
+        const cuerpo = {
+            usuario_id: __yo().id,
+            diagnostico: document.getElementById(&#39;atender-diagnostico&#39;).value,
+            tratamiento: document.getElementById(&#39;atender-tratamiento&#39;).value
+        };
+        if (conVacuna) {
+            cuerpo.vacuna_nombre = document.getElementById(&#39;atender-vacuna-nombre&#39;).value;
+            cuerpo.vacuna_proxima_dosis = document.getElementById(&#39;atender-vacuna-proxima&#39;).value || null;
+        }
+        const res = await fetch(`${API_BASE}/citas/${__citaAtenderId}/atender`, {
+            method: &#39;POST&#39;, headers: { &#39;Content-Type&#39;: &#39;application/json&#39; }, body: JSON.stringify(cuerpo)
+        });
+        const data = await res.json().catch(() =&gt; ({}));
+        if (!res.ok) { alert(data.error || &#39;No se pudo registrar la atenciÃ³n.&#39;); return; }
+        document.getElementById(&#39;modal-atender&#39;).style.display = &#39;none&#39;;
+        __citasTodas = __citasTodas.map(c =&gt; c.id === data.id ? data : c);
+        filtrarCitasAdmin();
+        alert(&#39;AtenciÃ³n registrada. Ya aparece en el historial mÃ©dico de la mascota.&#39;);
+    });
+
+    let __citaCostosId = null;
+    const __yo = () =&gt; JSON.parse(localStorage.getItem(&#39;usuarioLogueado&#39;) || &#39;{}&#39;);
+    const __escC = t =&gt; String(t == null ? &#39;&#39; : t).replace(/[&amp;&lt;&gt;&quot;&#39;]/g, c =&gt; ({&#39;&amp;&#39;:&#39;&amp;amp;&#39;,&#39;&lt;&#39;:&#39;&amp;lt;&#39;,&#39;&gt;&#39;:&#39;&amp;gt;&#39;,&#39;&quot;&#39;:&#39;&amp;quot;&#39;,&quot;&#39;&quot;:&#39;&amp;#39;&#39;}[c]));
+
+    async function pintarCostosCita() {
+        const res = await fetch(`${API_BASE}/citas/${__citaCostosId}/costos-adicionales`);
+        const d = res.ok ? await res.json() : null;
+        if (!d) { document.getElementById(&#39;costos-cita-cuerpo&#39;).innerHTML = &#39;&lt;p&gt;No se pudo cargar.&lt;/p&gt;&#39;; return; }
+        const citaActual = __citasTodas.find(c =&gt; c.id === __citaCostosId);
+        const puede = d.editable &amp;&amp; __yo().rol_id === 3 &amp;&amp; citaActual &amp;&amp; citaActual.veterinario_id === __yo().id;
+        const conTotales = d.total !== undefined;
+        document.getElementById(&#39;costos-cita-cuerpo&#39;).innerHTML = `
+            &lt;table class=&quot;admin-table&quot;&gt;&lt;tbody&gt;
+                ${conTotales ? `&lt;tr&gt;&lt;td&gt;Costo base del servicio&lt;/td&gt;&lt;td style=&quot;text-align:right;&quot;&gt;S/ ${Number(d.base).toFixed(2)}&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;` : &#39;&#39;}
+                ${d.extras.length === 0 &amp;&amp; !conTotales ? &#39;&lt;tr&gt;&lt;td colspan=&quot;3&quot; style=&quot;color: var(--text-muted);&quot;&gt;AÃºn no hay costos adicionales.&lt;/td&gt;&lt;/tr&gt;&#39; : &#39;&#39;}
+                ${d.extras.map(x =&gt; `&lt;tr&gt;&lt;td&gt;${__escC(x.concepto)}&lt;/td&gt;&lt;td style=&quot;text-align:right;&quot;&gt;S/ ${Number(x.monto).toFixed(2)}&lt;/td&gt;
+                    &lt;td&gt;${puede ? `&lt;button style=&quot;background:none; border:none; color:#EF4444; cursor:pointer;&quot; onclick=&quot;quitarCostoExtra(${x.id})&quot; aria-label=&quot;Quitar costo&quot;&gt;&lt;i class=&quot;fa-solid fa-xmark&quot;&gt;&lt;/i&gt;&lt;/button&gt;` : &#39;&#39;}&lt;/td&gt;&lt;/tr&gt;`).join(&#39;&#39;)}
+                ${conTotales ? `&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Total&lt;/strong&gt;&lt;/td&gt;&lt;td style=&quot;text-align:right;&quot;&gt;&lt;strong&gt;S/ ${Number(d.total).toFixed(2)}&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;` : &#39;&#39;}
+            &lt;/tbody&gt;&lt;/table&gt;
+            ${!conTotales ? &#39;&lt;p style=&quot;font-size:12px; color:var(--text-muted); margin-top:8px;&quot;&gt;Registra aquÃ­ lo que usaste en la atenciÃ³n. El total y el cobro los ve el Auxiliar.&lt;/p&gt;&#39; : &#39;&#39;}
+            ${!d.editable ? &#39;&lt;p style=&quot;font-size:12px; color:var(--text-muted); margin-top:8px;&quot;&gt;Esta cita ya no admite cambios de costo (cobrada, cancelada o No asistiÃ³).&lt;/p&gt;&#39; : &#39;&#39;}`;
+        document.getElementById(&#39;form-costo-extra&#39;).style.display = puede ? &#39;block&#39; : &#39;none&#39;;
+
+        const cita = __citasTodas.find(c =&gt; c.id === __citaCostosId);
+        const puedeCobrar = d.editable &amp;&amp; cita &amp;&amp; cita.estado === &#39;Atendida&#39; &amp;&amp; __yo().rol_id === 4;
+        document.getElementById(&#39;cobro-cita-bloque&#39;).style.display = puedeCobrar ? &#39;block&#39; : &#39;none&#39;;
+        document.getElementById(&#39;cobro-cita-monto&#39;).innerText = &#39;S/ &#39; + Number(d.total).toFixed(2);
+    }
+
+    window.cobrarCitaActual = function () {
+        const id = __citaCostosId;
+        const monto = parseFloat(document.getElementById(&#39;cobro-cita-monto&#39;).innerText.replace(&#39;S/&#39;, &#39;&#39;));
+        abrirModalPago({
+            titulo: &#39;Cobrar cita #&#39; + id,
+            monto,
+            enviar: (datos) =&gt; enviarJson(`${API_BASE}/citas/${id}/cobrar`, &#39;POST&#39;, { usuario_id: __yo().id, ...datos }),
+            alExito: (data) =&gt; {
+                alert(data.pago &amp;&amp; data.pago.estado === &#39;Por_confirmar&#39;
+                    ? &#39;Pago Yape registrado. Falta confirmarlo en Finanzas.&#39;
+                    : &#39;Cita cobrada. Se emitiÃ³ el comprobante &#39; + data.comprobante.numero + &#39;.&#39;);
+                if (data.comprobante) abrirArchivoApi(`${API_BASE}/comprobantes/${data.comprobante.id}/pdf?usuarioId=${__yo().id}`);
+                pintarCostosCita();
+            }
+        });
+    };
+
+    window.enviarEnlaceVideollamada = async function (id, actual) {
+        const enlace = prompt(&#39;Pega el enlace de la videollamada (https://...)&#39;, actual || &#39;&#39;);
+        if (enlace === null) return;
+        try {
+            const data = await enviarJson(`${API_BASE}/citas/${id}/videollamada`, &#39;PATCH&#39;, { usuario_id: __yo().id, enlace: enlace.trim() });
+            __citasTodas = __citasTodas.map(c =&gt; c.id === id ? { ...c, enlace_videollamada: data.enlace } : c);
+            filtrarCitasAdmin();
+            alert(&#39;Enlace enviado al cliente. Lo verÃ¡ en su historial y en sus notificaciones.&#39;);
+        } catch (e) {
+            alert(e.message);
+        }
+    };
+
+    window.abrirCostosCita = function (id) {
+        __citaCostosId = id;
+        document.getElementById(&#39;costos-cita-num&#39;).innerText = &#39;#&#39; + id;
+        document.getElementById(&#39;form-costo-extra&#39;).reset();
+        document.getElementById(&#39;modal-costos-cita&#39;).style.display = &#39;flex&#39;;
+        pintarCostosCita();
+    };
+
+    document.getElementById(&#39;form-costo-extra&#39;).addEventListener(&#39;submit&#39;, async (e) =&gt; {
+        e.preventDefault();
+        const res = await fetch(`${API_BASE}/citas/${__citaCostosId}/costos-adicionales`, {
+            method: &#39;POST&#39;, headers: { &#39;Content-Type&#39;: &#39;application/json&#39; },
+            body: JSON.stringify({ usuario_id: __yo().id, concepto: document.getElementById(&#39;costo-concepto&#39;).value, monto: document.getElementById(&#39;costo-monto&#39;).value })
+        });
+        const data = await res.json().catch(() =&gt; ({}));
+        if (!res.ok) { alert(data.error || &#39;No se pudo agregar.&#39;); return; }
+        document.getElementById(&#39;form-costo-extra&#39;).reset();
+        pintarCostosCita();
+    });
+
+    window.quitarCostoExtra = async function (id) {
+        const res = await fetch(`${API_BASE}/citas/${__citaCostosId}/costos-adicionales/${id}?usuarioId=${__yo().id}`, { method: &#39;DELETE&#39; });
+        const data = await res.json().catch(() =&gt; ({}));
+        if (!res.ok) alert(data.error || &#39;No se pudo quitar.&#39;);
+        pintarCostosCita();
+    };
+
+    function pintarColaAuxiliar() {
+        const caja = document.getElementById(&#39;cola-auxiliar&#39;);
+        if (!caja || __yo().rol_id !== 4) return;
+        const porReasignar = __citasTodas.filter(c =&gt; c.estado === &#39;Por reasignar&#39;).length;
+        const solicitudes = __citasTodas.filter(c =&gt; !!c.cancelacion_solicitada).length;
+        const tarjeta = (n, texto, valor) =&gt; `&lt;button class=&quot;btn-outline&quot; style=&quot;padding: 8px 14px; font-size: 13px;&quot; onclick=&quot;document.getElementById(&#39;filtro-estado-citas&#39;).value=&#39;${valor}&#39;; filtrarCitasAdmin();&quot;&gt;&lt;strong&gt;${n}&lt;/strong&gt; ${texto}&lt;/button&gt;`;
+        caja.innerHTML = tarjeta(porReasignar, &#39;por reasignar&#39;, &#39;Por reasignar&#39;) + tarjeta(solicitudes, &#39;solicitudes de cancelaciÃ³n&#39;, &#39;__solicitud&#39;);
+    }
+
+    window.filtrarCitasAdmin = function () {
+        pintarColaAuxiliar();
+        const fecha = document.getElementById(&#39;filtro-fecha-citas&#39;).value;
+        const estado = document.getElementById(&#39;filtro-estado-citas&#39;).value;
+
+        let filtradas = __citasTodas;
+        if (fecha) {
+            filtradas = filtradas.filter(c =&gt; c.fecha_hora &amp;&amp; c.fecha_hora.startsWith(fecha));
+        }
+        if (estado === &#39;__solicitud&#39;) {
+            filtradas = filtradas.filter(c =&gt; !!c.cancelacion_solicitada);
+        } else if (estado) {
+            filtradas = filtradas.filter(c =&gt; c.estado === estado);
+        }
+        pintarCitasAdmin(filtradas);
+    };
+
+    async function enviarCambioCita(url, metodo, cuerpo, mensajeError) {
+        try {
+            const res = await fetch(url, {
+                method: metodo,
+                headers: { &#39;Content-Type&#39;: &#39;application/json&#39; },
+                body: JSON.stringify(cuerpo || {})
+            });
+            const data = await res.json().catch(() =&gt; ({}));
+            if (!res.ok) { alert(data.error || mensajeError); return null; }
+            __citasTodas = __citasTodas.map(c =&gt; c.id === data.id ? data : c);
+            filtrarCitasAdmin();
+            return data;
+        } catch (error) {
+            console.error(&#39;Error actualizando cita:&#39;, error);
+            alert(mensajeError);
+            return null;
+        }
+    }
+
+    window.cambiarEstadoCitaAdmin = async function (id, nuevoEstado) {
+        const texto = nuevoEstado === &#39;Cancelada&#39; ? &#39;Â¿Cancelar esta cita? Se avisarÃ¡ al cliente.&#39; : &#39;Â¿Marcar que el cliente no asistiÃ³?&#39;;
+        if (!confirm(texto)) return;
+        await enviarCambioCita(`${API_BASE}/citas/${id}/estado`, &#39;PATCH&#39;, { estado: nuevoEstado }, &#39;No se pudo actualizar el estado de la cita.&#39;);
+    };
+
+    window.rechazarCita = async function (id) {
+        const motivo = prompt(&#39;Motivo del rechazo (se le enviarÃ¡ al cliente):&#39;);
+        if (motivo === null) return;
+        await enviarCambioCita(`${API_BASE}/citas/${id}/estado`, &#39;PATCH&#39;, { estado: &#39;Rechazada&#39;, motivo: motivo.trim() }, &#39;No se pudo rechazar la cita.&#39;);
+    };
+
+    window.confirmarCitaVet = async function (id) {
+        await enviarCambioCita(`${API_BASE}/citas/${id}/confirmar`, &#39;PATCH&#39;, {}, &#39;No se pudo confirmar la cita.&#39;);
+    };
+
+    window.noPuedoAtender = async function (id) {
+        const motivo = prompt(&#39;Â¿Por quÃ© no puedes atender esta cita? El Auxiliar la reasignarÃ¡ a otro veterinario.&#39;);
+        if (motivo === null) return;
+        const data = await enviarCambioCita(`${API_BASE}/citas/${id}/no-puedo-atender`, &#39;PATCH&#39;, { motivo: motivo.trim() }, &#39;No se pudo liberar la cita.&#39;);
+        if (data) alert(&#39;Listo. La cita pasÃ³ a la cola &quot;Por reasignar&quot; del Auxiliar.&#39;);
+    };
+
+    window.resolverSolicitudCancelacion = async function (id, aprobar) {
+        if (!confirm(aprobar ? &#39;Â¿Aprobar la cancelaciÃ³n? Se avisarÃ¡ al cliente.&#39; : &#39;Â¿Mantener la cita? Se avisarÃ¡ al cliente que sigue vigente.&#39;)) return;
+        await enviarCambioCita(`${API_BASE}/citas/${id}/solicitud-cancelacion/resolver`, &#39;PATCH&#39;, { aprobar }, &#39;No se pudo resolver la solicitud.&#39;);
+    };
+
+    let __citaReasignarId = null;
+    window.abrirReasignar = async function (id) {
+        __citaReasignarId = id;
+        const c = __citasTodas.find(x =&gt; x.id === id);
+        const m = c ? __mascotasTodas.find(x =&gt; x.id === c.mascota_id) : null;
+        document.getElementById(&#39;reasignar-cita-num&#39;).innerText = &#39;#&#39; + id;
+        document.getElementById(&#39;reasignar-cita-detalle&#39;).innerText = (m ? m.nombre + &#39; Â· &#39; : &#39;&#39;) + (c &amp;&amp; c.fecha_hora ? new Date(c.fecha_hora).toLocaleString(&#39;es-PE&#39;) : &#39;&#39;) + (c &amp;&amp; c.motivo_estado ? &#39; Â· Motivo: &#39; + c.motivo_estado : &#39;&#39;);
+        const select = document.getElementById(&#39;reasignar-vet&#39;);
+        select.innerHTML = &#39;&lt;option value=&quot;&quot;&gt;Cargando...&lt;/option&gt;&#39;;
+        document.getElementById(&#39;modal-reasignar-cita&#39;).style.display = &#39;flex&#39;;
+        try {
+            const res = await fetch(`${API_BASE}/citas/${id}/veterinarios-disponibles`);
+            const vets = res.ok ? await res.json() : [];
+            select.innerHTML = vets.map(v =&gt; `&lt;option value=&quot;${v.id}&quot;&gt;${__escC(v.nombre)}&lt;/option&gt;`).join(&#39;&#39;);
+            document.getElementById(&#39;reasignar-sin-vets&#39;).style.display = vets.length ? &#39;none&#39; : &#39;block&#39;;
+            document.getElementById(&#39;reasignar-confirmar&#39;).disabled = vets.length === 0;
+        } catch (e) {
+            select.innerHTML = &#39;&#39;;
+            document.getElementById(&#39;reasignar-sin-vets&#39;).style.display = &#39;block&#39;;
+        }
+    };
+
+    window.confirmarReasignacion = async function () {
+        const vet = document.getElementById(&#39;reasignar-vet&#39;).value;
+        if (!vet) return;
+        const data = await enviarCambioCita(`${API_BASE}/citas/${__citaReasignarId}/reasignar`, &#39;PATCH&#39;, { veterinario_id: Number(vet) }, &#39;No se pudo reasignar la cita.&#39;);
+        if (data) {
+            document.getElementById(&#39;modal-reasignar-cita&#39;).style.display = &#39;none&#39;;
+            alert(&#39;Cita reasignada. Se avisÃ³ al cliente y al nuevo veterinario.&#39;);
+        }
+    };
+
+    window.cancelarDesdeReasignar = async function () {
+        if (!confirm(&#39;Â¿Cancelar la cita y avisar al cliente?&#39;)) return;
+        const data = await enviarCambioCita(`${API_BASE}/citas/${__citaReasignarId}/estado`, &#39;PATCH&#39;, { estado: &#39;Cancelada&#39;, motivo: &#39;Sin veterinario disponible&#39; }, &#39;No se pudo cancelar la cita.&#39;);
+        if (data) document.getElementById(&#39;modal-reasignar-cita&#39;).style.display = &#39;none&#39;;
+    };
+
+    (async () =&gt; {
+        try {
+            const [resCitas, resMascotas, resUsuarios, resServicios] = await Promise.all([
+                fetch(`${API_BASE}/citas`),
+                fetch(`${API_BASE}/mascotas`),
+                fetchUsuarios(),
+                fetch(`${API_BASE}/servicios?incluirInactivos=true`)
+            ]);
+
+            __citasTodas = resCitas.ok ? await resCitas.json() : [];
+            __mascotasTodas = resMascotas.ok ? await resMascotas.json() : [];
+            __usuariosTodos = resUsuarios.ok ? await resUsuarios.json() : [];
+            __serviciosTodos = resServicios.ok ? await resServicios.json() : [];
+
+            __citasTodas.sort((a, b) =&gt; new Date(b.fecha_hora) - new Date(a.fecha_hora));
+            pintarCitasAdmin(__citasTodas);
+            pintarColaAuxiliar();
+        } catch (error) {
+            console.error(&#39;Error cargando citas:&#39;, error);
+            document.getElementById(&#39;citas-admin-body&#39;).innerHTML = `&lt;tr&gt;&lt;td colspan=&quot;5&quot; style=&quot;text-align:center; color: var(--text-muted); padding: 20px;&quot;&gt;&lt;i class=&quot;fa-solid fa-plug-circle-xmark&quot;&gt;&lt;/i&gt; No pudimos conectar con el servidor.&lt;/td&gt;&lt;/tr&gt;`;
+        }
+    })();
+})();
+&lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>No se han encontrado enlaces aunque sÃ­ scripts, lo que indica que se trata de una aplicaciÃ³n web moderna.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html">http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/VistaAdmin/dashboard-admin.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script&gt;
+    (async () =&gt; {
+        try {
+            const [resCitas, resPedidos, resUsuarios, resMascotas] = await Promise.all([
+                fetch(`${API_BASE}/citas`),
+                fetch(`${API_BASE}/pedidos`),
+                fetchUsuarios(),
+                fetch(`${API_BASE}/mascotas`)
+            ]);
+
+            const citas = resCitas.ok ? await resCitas.json() : [];
+            const pedidos = resPedidos.ok ? await resPedidos.json() : [];
+            const usuarios = resUsuarios.ok ? await resUsuarios.json() : [];
+            const mascotas = resMascotas.ok ? await resMascotas.json() : [];
+
+            const hoy = new Date().toDateString();
+            const citasHoy = citas.filter(c =&gt; c.fecha_hora &amp;&amp; new Date(c.fecha_hora).toDateString() === hoy);
+            const clientes = usuarios.filter(u =&gt; u.rol_id === 2);
+
+            document.getElementById(&#39;metric-citas-hoy&#39;).innerText = citasHoy.length;
+            document.getElementById(&#39;metric-pedidos&#39;).innerText = pedidos.length;
+            document.getElementById(&#39;metric-clientes&#39;).innerText = clientes.length;
+
+            const proximas = citas
+                .filter(c =&gt; c.estado === &#39;Pendiente&#39; || c.estado === &#39;Confirmada&#39;)
+                .sort((a, b) =&gt; new Date(a.fecha_hora) - new Date(b.fecha_hora))
+                .slice(0, 6);
+
+            const cuerpo = document.getElementById(&#39;dashboard-citas-body&#39;);
+
+            if (proximas.length === 0) {
+                cuerpo.innerHTML = `&lt;tr&gt;&lt;td colspan=&quot;4&quot; style=&quot;text-align:center; color: var(--text-muted); padding: 20px;&quot;&gt;No hay citas pendientes registradas.&lt;/td&gt;&lt;/tr&gt;`;
+                return;
+            }
+
+            cuerpo.innerHTML = proximas.map(c =&gt; {
+                const mascota = mascotas.find(m =&gt; m.id === c.mascota_id);
+                const cliente = mascota ? usuarios.find(u =&gt; u.id === mascota.usuario_id) : null;
+                const fecha = c.fecha_hora ? new Date(c.fecha_hora).toLocaleString(&#39;es-PE&#39;, { day: &#39;2-digit&#39;, month: &#39;short&#39;, hour: &#39;2-digit&#39;, minute: &#39;2-digit&#39; }) : &#39;â€”&#39;;
+                const claseEstado = claseEstadoCita(c.estado);
+                return `
+                    &lt;tr&gt;
+                        &lt;td&gt;&lt;strong&gt;${mascota ? mascota.nombre : &#39;N/D&#39;}&lt;/strong&gt;&lt;br&gt;&lt;span style=&quot;color: var(--text-muted); font-size: 12px;&quot;&gt;${mascota ? (mascota.especie || &#39;&#39;) : &#39;&#39;}&lt;/span&gt;&lt;/td&gt;
+                        &lt;td&gt;${cliente ? cliente.nombre : &#39;N/D&#39;}&lt;/td&gt;
+                        &lt;td&gt;${fecha}&lt;/td&gt;
+                        &lt;td&gt;&lt;span class=&quot;status-badge ${claseEstado}&quot;&gt;${c.estado}&lt;/span&gt;&lt;/td&gt;
+                    &lt;/tr&gt;
+                `;
+            }).join(&#39;&#39;);
+        } catch (error) {
+            console.error(&#39;Error cargando dashboard:&#39;, error);
+            document.getElementById(&#39;dashboard-citas-body&#39;).innerHTML = `&lt;tr&gt;&lt;td colspan=&quot;4&quot; style=&quot;text-align:center; color: var(--text-muted); padding: 20px;&quot;&gt;&lt;i class=&quot;fa-solid fa-plug-circle-xmark&quot;&gt;&lt;/i&gt; No pudimos conectar con el servidor.&lt;/td&gt;&lt;/tr&gt;`;
+        }
+    })();
+&lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>No se han encontrado enlaces aunque sÃ­ scripts, lo que indica que se trata de una aplicaciÃ³n web moderna.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/home.html">http://localhost:8080/vistas/home.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/home.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;a data-clinica=&quot;telefono&quot; data-clinica-href=&quot;tel&quot; style=&quot;color: inherit; text-decoration: none;&quot;&gt;&lt;/a&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han encontrado enlaces que no tienen atributos href tradicionales, lo que indica que se trata de una aplicaciÃ³n web moderna.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/vistas/login.html">http://localhost:8080/vistas/login.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/vistas/login.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;a href=&quot;#&quot; onclick=&quot;cargarVista(&#39;recuperar&#39;); return false;&quot; style=&quot;color: var(--primary-green); font-weight: 600; text-decoration: none;&quot;&gt;Â¿Olvidaste tu contraseÃ±a?&lt;/a&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han encontrado enlaces que no tienen atributos href tradicionales, lo que indica que se trata de una aplicaciÃ³n web moderna.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script nonce=&quot;QUTEGBUyQyjW9Y6PI9xB5A&quot;&gt;
+      function onEmbedLoad() {
+        initEmbed([null,null,null,null,null,[[[2,&quot;spotlit&quot;,null,null,null,null,null,[null,null,null,null,null,null,null,null,null,null,11,null,[null,null,null,null,null,null,null,null,null,null,null,null,null,1]]]],null,null,[[null,null,null,null,null,null,null,null,null,null,null,null,null,[[[&quot;10449978540180636779&quot;,&quot;4496665770939310027&quot;],&quot;/g/11nnk_25nx&quot;,null,[4173692123,3524712902],null,null,null,1,null,null,null,null,null,null,&quot;gcid:subpremise&quot;],0,null,null,null,0,null,0,0]]]],null,[&quot;es&quot;],[null,null,null,&quot;/maps/api/js/ApplicationService.GetEntityDetails&quot;,&quot;/maps/embed/upgrade204&quot;,null,&quot;/maps/embed/record204&quot;],null,null,null,null,null,null,null,null,&quot;awMNa52QDOfm1sQPxPPAyQk&quot;,null,null,null,[[[3900.775239955982,-77.0254394,-12.1275173],[0,0,0],null,13.10000038146973],null,null,[[&quot;0x9105c81dadec046b:0x3e675db1be7edfcb&quot;,&quot;Ca. San MartÃ­n 849, Miraflores 15074&quot;,[-12.1275173,-77.0254394]],&quot;Ca. San MartÃ­n 849&quot;,[&quot;Miraflores 15074&quot;],null,null,null,null,null,null,null,null,null,null,&quot;Ca. San MartÃ­n 849, Miraflores 15074&quot;,null,null,null,null,null,null,null,null,null,null,1,null,null,&quot;ChIJawTsrR3IBZERy99-vrFdZz4&quot;,null,null,&quot;2ahUKEwjd8amL9a6YAxVns5UCHcQ5MJkQ8BcoAHoECAQQAg&quot;]],null,null,null,0,null,null,null,null,null,null,[1]]);
+      }
+      function onApiLoad() {
+        var embed = document.createElement(&#39;script&#39;);
+        embed.src = &quot;https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/intl/es_ALL/init_embed.js&quot;;
+        document.body.appendChild(embed);
+      }
+    &lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>No se han encontrado enlaces aunque sÃ­ scripts, lo que indica que se trata de una aplicaciÃ³n web moderna.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;script nonce=&quot;uyDhyLZURsUkgGzrtqFIkA&quot;&gt;
+      function onEmbedLoad() {
+        initEmbed([null,null,null,null,null,[[[2,&quot;spotlit&quot;,null,null,null,null,null,[null,null,null,null,null,null,null,null,null,null,11,null,[null,null,null,null,null,null,null,null,null,null,null,null,null,1]]]],null,null,[[null,null,null,null,null,null,null,null,null,null,null,null,null,[[[&quot;10449978540180636779&quot;,&quot;4496665770939310027&quot;],&quot;/g/11nnk_25nx&quot;,null,[4173692123,3524712902],null,null,null,1,null,null,null,null,null,null,&quot;gcid:subpremise&quot;],0,null,null,null,0,null,0,0]]]],null,[&quot;es&quot;],[null,null,null,&quot;/maps/api/js/ApplicationService.GetEntityDetails&quot;,&quot;/maps/embed/upgrade204&quot;,null,&quot;/maps/embed/record204&quot;],null,null,null,null,null,null,null,null,&quot;bAMNa7aVLezU1sQP9s-0sQg&quot;,null,null,null,[[[3900.775239955982,-77.0254394,-12.1275173],[0,0,0],null,13.10000038146973],null,null,[[&quot;0x9105c81dadec046b:0x3e675db1be7edfcb&quot;,&quot;Ca. San MartÃ­n 849, Miraflores 15074&quot;,[-12.1275173,-77.0254394]],&quot;Ca. San MartÃ­n 849&quot;,[&quot;Miraflores 15074&quot;],null,null,null,null,null,null,null,null,null,null,&quot;Ca. San MartÃ­n 849, Miraflores 15074&quot;,null,null,null,null,null,null,null,null,null,null,1,null,null,&quot;ChIJawTsrR3IBZERy99-vrFdZz4&quot;,null,null,&quot;2ahUKEwi2-4eM9a6YAxVsqpUCHfYnLYYQ8BcoAHoECAQQAg&quot;]],null,null,null,0,null,null,null,null,null,null,[1]]);
+      }
+      function onApiLoad() {
+        var embed = document.createElement(&#39;script&#39;);
+        embed.src = &quot;https://maps.gstatic.com/maps-api-v3/embed/js/67/1d/intl/es_ALL/init_embed.js&quot;;
+        document.body.appendChild(embed);
+      }
+    &lt;/script&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>No se han encontrado enlaces aunque sÃ­ scripts, lo que indica que se trata de una aplicaciÃ³n web moderna.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Se trata de una alerta informativa, por lo que no es necesario realizar ningÃºn cambio.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10109/">10109</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="120000"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">DivulgaciÃ³n de informaciÃ³n - InformaciÃ³n en el navegador localStorage</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Se ha almacenado informaciÃ³n en el navegador localStorage.</div>
+							<br />
+						
+							<div>Esto no es inusual o necesariamente inseguro - esta alerta informativa se ha planteado para ayudarle a obtener una mejor comprensiÃ³n de lo que esta aplicaciÃ³n estÃ¡ haciendo. Para mÃ¡s detalles vea las pestaÃ±as de Cliente - esta informaciÃ³n se estableciÃ³ directamente en el navegador y por lo tanto no aparecerÃ¡ necesariamente de esta forma en ningÃºn mensaje HTTP(S).</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">usuarioLogueado</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): usuarioLogueado={&quot;activo&quot;:true,&quot;correo&quot;:&quot;admin.prueba@vamospet.test&quot;,&quot;correo_contacto&quot;:null,&quot;direccion&quot;:null,&quot;dni&quot;:&quot;90000101&quot;,&quot;fecha_registro&quot;:&quot;2026-11-17T22:35:05.668274&quot;,&quot;hace_grooming&quot;:false,&quot;id&quot;:52,&quot;nombre&quot;:&quot;Prueba Administrador&quot;,&quot;rol_id&quot;:1,&quot;telefono&quot;:&quot;900000101&quot;}</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sÃ³lo se activarÃ¡ una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">vamospetInicioSesion</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vamospetInicioSesion=1796014930756</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sÃ³lo se activarÃ¡ una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">vamospetToken</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vamospetToken=[TOKEN-REDACTADO]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sÃ³lo se activarÃ¡ una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">vamospetTokenExpira</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vamospetTokenExpira=1796043730000</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sÃ³lo se activarÃ¡ una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">vamospetTokenRenovado</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vamospetTokenRenovado=1796014930756</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sÃ³lo se activarÃ¡ una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">vamospetUltimaActividad</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vamospetUltimaActividad=1796014930756</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sÃ³lo se activarÃ¡ una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">6</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Se trata de una alerta informativa y no es necesario actuar. </div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/359.html">359</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/120000/">120000</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10015"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">Reexaminar las Directivas de Control de CachÃ©</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>La cabecera cache-control no se ha configurado correctamente o falta, lo que permite al navegador y a los proxies almacenar contenido en cachÃ©. Para activos estÃ¡ticos como css, js, o archivos de imagen esto puede ser intencionado, sin embargo, los recursos deben ser revisados para asegurar que ningÃºn contenido sensible serÃ¡ cacheado.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://edge-consumer-static.azureedge.net/mouse-gesture/config.json">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://edge-consumer-static.azureedge.net/mouse-gesture/config.json</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">cache-control</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">public, max-age=432000</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima">https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sCalle+San+Mart%C3%ADn+849,+Miraflores,+Lima</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://www.google.com/maps/embed (origin,pb)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">cache-control</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">no-cache, must-revalidate</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Para contenido seguro, asegÃºrese de que la cabecera HTTP cache-control estÃ¡ configurada con Â«no-cache, no-store, must-revalidateÂ». Si un activo debe almacenarse en cachÃ©, considere establecer las directivas Â«public, max-age, immutableÂ».</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching">https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching</a>
+							<br />
+						
+							<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control</a>
+							<br />
+						
+							<a href="https://grayduck.mn/2021/09/13/cache-control-recommendations/">https://grayduck.mn/2021/09/13/cache-control-recommendations/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/525.html">525</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10015/">10015</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10112"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">Respuesta de GestiÃ³n de SesiÃ³n Identificada</th>
+				</tr>
+				<tr>
+					<td width="20%">DescripciÃ³n</td>
+					<td width="80%">
+							<div>Se ha identificado que la respuesta dada contiene un token de gestiÃ³n de sesiÃ³n. El campo &#39;Other Info&#39; contiene un conjunto de tokens de cabecera que pueden utilizarse en el mÃ©todo Header Based Session Management (gestiÃ³n de sesiÃ³n basado en cabecera). Si la peticiÃ³n se encuentra en un contexto que tiene un mÃ©todo Session Management establecido en &quot;Auto-Detect&quot;, esta regla cambiarÃ¡ la gestiÃ³n de sesiÃ³n para utilizar los tokens identificados.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/usuarios/login">http://localhost:8080/api/usuarios/login</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/usuarios/login ()({correo,contrasena})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">MÃ©todo</td>
+						<td width="80%">POST</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">ParÃ¡metros</td>
+						<td width="80%">token</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">token</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra informaciÃ³n</td>
+						<td width="80%">
+							<div>json:token</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">SoluciÃ³n</td>
+					<td width="80%">
+							<div>Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10112/">10112</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+	
+
+	
+		
+			<h3>Sequence Details</h3>
+			<sup>With the associated active scan results.</sup>
+
+			
+
+			<div class="spacer-lg"></div>
+
+		
+	
+
+</body>
+</html>
+
+
