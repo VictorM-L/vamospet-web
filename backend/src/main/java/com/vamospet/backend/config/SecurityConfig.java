@@ -4,10 +4,11 @@ import com.vamospet.backend.permisos.Rol;
 import com.vamospet.backend.repositorio.UsuarioRepository;
 import com.vamospet.backend.seguridad.FiltroJwt;
 import com.vamospet.backend.seguridad.JwtService;
+import com.vamospet.backend.seguridad.RespuestaSeguridad;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -16,7 +17,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
@@ -50,6 +50,12 @@ public class SecurityConfig {
 
     public static final String RUTAS_PAGINAS_WEB = "/web/**";
 
+    private static final String ADMIN = Rol.ADMIN.name();
+    private static final String CLIENTE = Rol.CLIENTE.name();
+    private static final String VETERINARIO = Rol.VETERINARIO.name();
+    private static final String AUXILIAR = Rol.AUXILIAR.name();
+    private static final String[] INVENTARIO = {"/api/lotes/**", "/api/movimientos-stock/**", "/api/proveedores/**", "/api/compras/**", "/api/devoluciones/**"};
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -78,17 +84,33 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, JwtService jwt, UsuarioRepository usuarios) throws Exception {
+        RespuestaSeguridad respuesta = new RespuestaSeguridad();
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/**").access((autenticacion, contexto) -> new AuthorizationDecision(esAdmin(autenticacion.get(), usuarios)))
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers("/api/roles/**", "/api/reportes/formal/**").hasRole(ADMIN)
+                .requestMatchers(HttpMethod.POST, "/api/usuarios/personal/**", "/api/servicios", "/api/especialidades", "/api/horarios", "/api/blog", "/api/notificaciones").hasRole(ADMIN)
+                .requestMatchers(HttpMethod.PATCH, "/api/usuarios/*/rol", "/api/usuarios/*/grooming", "/api/servicios/*/reactivar", "/api/especialidades/*/reactivar", "/api/blog/*/reactivar").hasRole(ADMIN)
+                .requestMatchers(HttpMethod.DELETE, "/api/servicios/*", "/api/especialidades/*", "/api/horarios/*", "/api/blog/*").hasRole(ADMIN)
+                .requestMatchers(HttpMethod.PUT, "/api/configuracion", "/api/veterinarios/*/especialidades").hasRole(ADMIN)
+                .requestMatchers("/api/veterinario/**").hasAnyRole(VETERINARIO, ADMIN)
+                .requestMatchers(HttpMethod.POST, "/api/historial", "/api/vacunas").hasRole(VETERINARIO)
+                .requestMatchers(HttpMethod.GET, "/api/historial/**", "/api/vacunas/**").hasAnyRole(ADMIN, CLIENTE, VETERINARIO)
+                .requestMatchers(HttpMethod.GET, "/api/auxiliar/**").hasAnyRole(AUXILIAR, VETERINARIO, ADMIN)
+                .requestMatchers("/api/auxiliar/**").hasRole(AUXILIAR)
+                .requestMatchers(HttpMethod.GET, INVENTARIO).hasAnyRole(AUXILIAR, ADMIN)
+                .requestMatchers(HttpMethod.GET, "/api/reportes/mas-vendidos", "/api/reportes/valorizacion").hasAnyRole(AUXILIAR, ADMIN)
+                .requestMatchers(INVENTARIO).hasRole(AUXILIAR)
+                .requestMatchers("/api/cliente/**").hasRole(CLIENTE)
                 .anyRequest().permitAll())
-            .exceptionHandling(errores -> errores.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+            .exceptionHandling(errores -> errores.authenticationEntryPoint(respuesta).accessDeniedHandler(respuesta))
             .csrf(csrf -> csrf.disable())
             .httpBasic(basico -> basico.disable())
             .formLogin(formulario -> formulario.disable())
             .logout(salida -> salida.disable())
             .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .addFilterBefore(new FiltroJwt(jwt), UsernamePasswordAuthenticationFilter.class)
+            .addFilterBefore(new FiltroJwt(jwt, usuarios), UsernamePasswordAuthenticationFilter.class)
             .headers(headers -> headers
                 .contentSecurityPolicy(csp -> csp.policyDirectives(POLITICA_CONTENIDO))
                 .frameOptions(frame -> frame.sameOrigin())
