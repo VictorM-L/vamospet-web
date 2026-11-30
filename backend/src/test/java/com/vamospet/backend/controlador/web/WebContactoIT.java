@@ -23,6 +23,7 @@ import static com.vamospet.backend.controlador.web.FormularioWeb.conToken;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -78,7 +79,12 @@ class WebContactoIT {
                 .andExpect(model().attributeDoesNotExist("exito", "aviso"))
                 .andExpect(content().string(containsString("action=\"/web/contacto\"")))
                 .andExpect(content().string(containsString("name=\"_csrf\"")))
-                .andExpect(content().string(containsString("Consulta sobre farmacia")));
+                .andExpect(content().string(containsString("Consulta sobre farmacia")))
+                .andExpect(content().string(containsString("class=\"form-label\"")))
+                .andExpect(content().string(containsString("class=\"form-control\"")))
+                .andExpect(content().string(containsString("class=\"form-select\"")))
+                .andExpect(content().string(not(containsString("is-invalid"))))
+                .andExpect(content().string(not(containsString("alert-danger"))));
     }
 
     @Test
@@ -91,7 +97,27 @@ class WebContactoIT {
                 .andExpect(content().string(containsString("El nombre es obligatorio.")))
                 .andExpect(content().string(containsString("El correo es obligatorio.")))
                 .andExpect(content().string(containsString("Elige el motivo.")))
-                .andExpect(content().string(containsString("Escribe tu mensaje.")));
+                .andExpect(content().string(containsString("Escribe tu mensaje.")))
+                .andExpect(content().string(containsString("class=\"form-control is-invalid\"")))
+                .andExpect(content().string(containsString("class=\"form-select is-invalid\"")))
+                .andExpect(content().string(containsString("<div class=\"invalid-feedback\">El nombre es obligatorio.</div>")))
+                .andExpect(content().string(containsString("class=\"alert alert-danger\"")));
+        assertEquals(0, mensajes.count());
+    }
+
+    @Test
+    @DisplayName("Campos enviados en blanco, como los manda el navegador: un solo mensaje por campo, el de obligatorio")
+    void camposEnBlanco() throws Exception {
+        String html = mvc.perform(post("/web/contacto").with(conToken(mvc, "/web/contacto"))
+                        .param("nombre", "  ").param("correo", "").param("telefono", "").param("asunto", "").param("mensaje", "").param("sitioWeb", ""))
+                .andExpect(status().isBadRequest())
+                .andExpect(model().attributeHasFieldErrors("contacto", "nombre", "correo", "asunto", "mensaje"))
+                .andExpect(model().attributeErrorCount("contacto", 4))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(html.contains("<div class=\"invalid-feedback\">El nombre es obligatorio.</div>"));
+        assertTrue(html.contains("<div class=\"invalid-feedback\">El correo es obligatorio.</div>"));
+        assertTrue(html.contains("<div class=\"invalid-feedback\">Escribe tu mensaje.</div>"));
+        assertFalse(html.contains("entre 2 y 100 caracteres"));
         assertEquals(0, mensajes.count());
     }
 
@@ -123,7 +149,7 @@ class WebContactoIT {
         mvc.perform(get("/web/contacto").param("enviado", ""))
                 .andExpect(status().isOk())
                 .andExpect(model().attribute("exito", WebContactoController.ENVIADO))
-                .andExpect(content().string(containsString(WebContactoController.ENVIADO)));
+                .andExpect(content().string(containsString("<div class=\"alert alert-success\" role=\"status\">" + WebContactoController.ENVIADO + "</div>")));
     }
 
     @Test
@@ -144,6 +170,7 @@ class WebContactoIT {
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         assertTrue(html.contains("Recibimos varios mensajes desde tu conexión en la última hora."));
         assertTrue(html.contains("value=\"nueva@correo.test\""));
+        assertTrue(html.contains("class=\"alert alert-warning\""));
         assertEquals(ContactoService.MAXIMO_POR_IP_HORA, mensajes.count());
     }
 

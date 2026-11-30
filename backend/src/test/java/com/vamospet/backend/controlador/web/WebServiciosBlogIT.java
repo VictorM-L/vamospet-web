@@ -4,6 +4,7 @@ import com.vamospet.backend.modelo.ArticuloBlog;
 import com.vamospet.backend.modelo.Servicio;
 import com.vamospet.backend.repositorio.ArticuloBlogRepository;
 import com.vamospet.backend.repositorio.ServicioRepository;
+import com.vamospet.backend.servicio.ConfiguracionService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,6 +19,7 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -40,6 +42,7 @@ class WebServiciosBlogIT {
     @Autowired private MockMvc mvc;
     @Autowired private ServicioRepository servicios;
     @Autowired private ArticuloBlogRepository articulos;
+    @Autowired private ConfiguracionService configuracion;
 
     @BeforeEach
     void limpiar() {
@@ -98,9 +101,26 @@ class WebServiciosBlogIT {
         assertTrue(pagina.contains("30 min"));
         assertTrue(pagina.contains("S/ 45.50"));
         assertTrue(pagina.contains("60 min"));
-        assertTrue(pagina.contains("Pago previo"));
+        assertEquals(1, pagina.split("<span class=\"badge text-bg-warning ms-1\">Pago previo</span>", -1).length - 1);
+        assertTrue(pagina.contains("<div class=\"table-responsive\">"));
+        assertTrue(pagina.contains("class=\"table table-hover align-middle web-tabla\""));
         assertTrue(pagina.indexOf("Consulta general") < pagina.indexOf("Baño y corte"));
         assertFalse(pagina.contains("Todavía no hay servicios publicados."));
+    }
+
+    @Test
+    @DisplayName("/web/servicios tiene el acordeón de preguntas frecuentes con datos reales de la configuración de la clínica")
+    void preguntasFrecuentes() throws Exception {
+        Map<String, Object> clinica = configuracion.publica();
+        boolean conHorario = clinica.get("horario_atencion") != null && !clinica.get("horario_atencion").toString().isBlank();
+        String pagina = mvc.perform(get("/web/servicios")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(pagina.contains("class=\"accordion\" id=\"preguntas\""));
+        assertEquals(conHorario ? 5 : 4, pagina.split("data-bs-parent=\"#preguntas\"", -1).length - 1);
+        assertEquals(conHorario, pagina.contains("id=\"pregunta-horario\""));
+        assertTrue(pagina.contains("<strong>" + clinica.get("horas_cancelacion") + " horas</strong>"));
+        assertTrue(pagina.contains("de " + clinica.get("hospedaje_apertura") + ":00 a " + clinica.get("hospedaje_cierre") + ":00."));
+        assertEquals(Boolean.TRUE.equals(clinica.get("emergencias_24h")), pagina.contains("Sí, atendemos emergencias las 24 horas."));
     }
 
     @Test
@@ -133,6 +153,9 @@ class WebServiciosBlogIT {
         String pagina = html(r);
         assertTrue(pagina.contains("20/11/2026"));
         assertTrue(pagina.contains("datetime=\"2026-11-02\""));
+        assertEquals(2, pagina.split("<div class=\"col-12 col-md-6 col-lg-4\">", -1).length - 1);
+        assertEquals(2, pagina.split("<article class=\"card web-tarjeta h-100\">", -1).length - 1);
+        assertTrue(pagina.contains("<span class=\"badge text-bg-success mb-3\">Cuidados</span>"));
         assertTrue(pagina.indexOf("Cuidado del pelaje") < pagina.indexOf("Calendario de vacunas"));
         assertFalse(pagina.contains("Aún no hay artículos publicados."));
     }
@@ -158,7 +181,7 @@ class WebServiciosBlogIT {
             }
             Matcher enlace = Pattern.compile("<a[^>]*href=\"" + Pattern.quote(p[0]) + "\"[^>]*>" + Pattern.quote(p[1]) + "</a>").matcher(pagina);
             assertTrue(enlace.find(), p[0] + " no tiene su enlace en el menú");
-            assertTrue(enlace.group().contains("activo") && enlace.group().contains("aria-current=\"page\""), p[0] + " no marca su enlace: " + enlace.group());
+            assertTrue(enlace.group().contains("active") && enlace.group().contains("aria-current=\"page\""), p[0] + " no marca su enlace: " + enlace.group());
             assertEquals(1, pagina.split("aria-current=\"page\"", -1).length - 1, p[0]);
         }
     }

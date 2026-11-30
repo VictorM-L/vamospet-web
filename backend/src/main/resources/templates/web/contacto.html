@@ -1,52 +1,74 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{web/fragmentos :: cabeza('Contacto')}"></head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 <header th:replace="~{web/fragmentos :: encabezado('contacto')}"></header>
 
-<main class="web-contenido">
-    <h1>Escríbenos</h1>
-    <p class="web-intro">Déjanos tu consulta y te responderemos a tu correo. Si es una emergencia, llámanos directamente.</p>
+<main class="container web-contenido flex-grow-1">
+    <h1 class="mb-2">Escríbenos</h1>
+    <p class="lead web-intro mb-4">Déjanos tu consulta y te responderemos a tu correo. Si es una emergencia, llámanos directamente.</p>
 
-    <div class="web-aviso web-aviso-exito" role="status" th:if="${exito}" th:text="${exito}"></div>
-    <div class="web-aviso web-aviso-alerta" role="alert" th:if="${aviso}" th:text="${aviso}"></div>
+    <div class="row g-4">
+        <div class="col-12 col-lg-8">
+            <div class="alert alert-success" role="status" th:if="${exito}" th:text="${exito}"></div>
+            <div class="alert alert-warning" role="alert" th:if="${aviso}" th:text="${aviso}"></div>
 
-    <form class="web-formulario" th:action="@{/web/contacto}" th:object="${contacto}" method="post" novalidate>
-        <div class="web-aviso web-aviso-error" role="alert" th:if="${#fields.hasAnyErrors()}">Revisa los campos marcados.</div>
-        <div class="web-campo">
-            <label for="nombre">Nombre</label>
-            <input type="text" th:field="*{nombre}" maxlength="100" autocomplete="name" th:errorclass="con-error">
-            <p class="web-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+            <form class="card card-body web-tarjeta p-4" th:action="@{/web/contacto}" th:object="${contacto}" method="post" novalidate>
+                <div class="alert alert-danger" role="alert" th:if="${#fields.hasAnyErrors()}">Revisa los campos marcados.</div>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="nombre">Nombre</label>
+                        <input type="text" class="form-control" th:field="*{nombre}" maxlength="100" autocomplete="name" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="correo">Correo</label>
+                        <input type="email" class="form-control" th:field="*{correo}" maxlength="150" autocomplete="email" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="telefono">Teléfono <span class="text-body-secondary fw-normal">(opcional)</span></label>
+                        <input type="tel" class="form-control" th:field="*{telefono}" maxlength="9" inputmode="numeric" autocomplete="tel" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="asunto">Motivo</label>
+                        <select class="form-select" th:field="*{asunto}" th:errorclass="is-invalid">
+                            <option value="">Elige un motivo</option>
+                            <option th:each="opcion : ${asuntos}" th:value="${opcion}" th:text="${opcion}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('asunto')}" th:errors="*{asunto}"></div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="mensaje">Mensaje</label>
+                        <textarea class="form-control" th:field="*{mensaje}" rows="6" maxlength="2000" th:errorclass="is-invalid"></textarea>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></div>
+                    </div>
+                </div>
+                <div class="web-trampa" aria-hidden="true">
+                    <label for="sitioWeb">Deja este campo vacío</label>
+                    <input type="text" th:field="*{sitioWeb}" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success btn-lg rounded-pill px-4">Enviar mensaje</button>
+                </div>
+            </form>
         </div>
-        <div class="web-campo">
-            <label for="correo">Correo</label>
-            <input type="email" th:field="*{correo}" maxlength="150" autocomplete="email" th:errorclass="con-error">
-            <p class="web-error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
-        </div>
-        <div class="web-campo">
-            <label for="telefono">Teléfono <span class="web-opcional">(opcional)</span></label>
-            <input type="tel" th:field="*{telefono}" maxlength="9" inputmode="numeric" autocomplete="tel" th:errorclass="con-error">
-            <p class="web-error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></p>
-        </div>
-        <div class="web-campo">
-            <label for="asunto">Motivo</label>
-            <select th:field="*{asunto}" th:errorclass="con-error">
-                <option value="">Elige un motivo</option>
-                <option th:each="opcion : ${asuntos}" th:value="${opcion}" th:text="${opcion}"></option>
-            </select>
-            <p class="web-error" th:if="${#fields.hasErrors('asunto')}" th:errors="*{asunto}"></p>
-        </div>
-        <div class="web-campo">
-            <label for="mensaje">Mensaje</label>
-            <textarea th:field="*{mensaje}" rows="6" maxlength="2000" th:errorclass="con-error"></textarea>
-            <p class="web-error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></p>
-        </div>
-        <div class="web-trampa" aria-hidden="true">
-            <label for="sitioWeb">Deja este campo vacío</label>
-            <input type="text" th:field="*{sitioWeb}" tabindex="-1" autocomplete="off">
-        </div>
-        <button type="submit" class="web-boton">Enviar mensaje</button>
-    </form>
+
+        <aside class="col-12 col-lg-4" th:unless="${#strings.isEmpty(clinica.telefono) and #strings.isEmpty(clinica.correo) and #strings.isEmpty(clinica.horario_atencion)}">
+            <div class="card web-tarjeta h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 card-title mb-3">Otras formas de contactarnos</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3" th:unless="${#strings.isEmpty(clinica.telefono)}"><span class="d-block text-body-secondary small">Teléfono</span><a th:href="|tel:${clinica.telefono}|" th:text="${clinica.telefono}"></a></li>
+                        <li class="mb-3" th:unless="${#strings.isEmpty(clinica.correo)}"><span class="d-block text-body-secondary small">Correo</span><a th:href="|mailto:${clinica.correo}|" th:text="${clinica.correo}"></a></li>
+                        <li th:unless="${#strings.isEmpty(clinica.horario_atencion)}"><span class="d-block text-body-secondary small">Horario de atención</span><span th:text="${clinica.horario_atencion}"></span></li>
+                    </ul>
+                    <span class="badge text-bg-success mt-3" th:if="${clinica.emergencias_24h}">Emergencias 24 horas</span>
+                </div>
+            </div>
+        </aside>
+    </div>
 </main>
 
 <footer th:replace="~{web/fragmentos :: pie}"></footer>
